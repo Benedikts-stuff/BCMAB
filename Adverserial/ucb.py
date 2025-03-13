@@ -1,5 +1,10 @@
 import numpy as np
 np.random.seed(42)
+import random
+
+
+np.random.seed(42)
+random.seed(42)
 # UCB-Bandit-Algorithmus-Klasse
 class UCB_Bandit:
     def __init__(self, n_arms, delta, n_rounds, reward_generator, seed):

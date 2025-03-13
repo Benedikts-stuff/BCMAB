@@ -2,7 +2,6 @@ import numpy as np
 import torch
 import random
 import multiprocess as mp
-
 from logger import Logger
 
 class Runner:
@@ -59,7 +58,7 @@ class Runner:
             budget -= cost[action]
             round_num += 1
 
-        local_logger.save_to_csv()  # Speichert alle gesammelten Logs nach dem Run
+        local_logger.save_to_csv()
         print(f"finished run {seed} of {self.algo_name}")
 
     def run_experiment(self):

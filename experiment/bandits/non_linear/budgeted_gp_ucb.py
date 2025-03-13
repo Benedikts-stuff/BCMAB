@@ -11,13 +11,13 @@ class GPUCB:
         self.beta_t = 1
         self.context_dim = context_dim
 
-        self.kernels = [C(1.0, (1e-3, 1e3)) *RBF(length_scale=0.05, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
+        self.kernels = [C(1.0, (1e-3, 1e3)) *RBF(length_scale=0.2, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
         self.gps = [
             MyGPR(kernel=kernel, alpha=1e-6, normalize_y=True, n_restarts_optimizer=10)
             for kernel in self.kernels
         ]
 
-        self.kernels_c = [C(1.0, (1e-3, 1e3)) * RBF(length_scale=0.05, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
+        self.kernels_c = [C(1.0, (1e-3, 1e3)) * RBF(length_scale=0.2, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
         self.gps_c = [
             MyGPR(kernel=kernel, alpha=1e-6, normalize_y=True, n_restarts_optimizer=10)
             for kernel in self.kernels_c
@@ -27,18 +27,15 @@ class GPUCB:
         self.arm_rewards = [[] for _ in range(n_arms)]
         self.arm_cost = [[] for _ in range(n_arms)]
 
-        self.arm_counts = np.ones(self.n_arms)
-        self.B = 0.2 #max kernel norm
-        self.R = 1#function range
-
+        self.d = 2000 # set to mean * budget (uniform cost => mean = 0.5 budget = 1000 => 2000
 
 
     def calculate_upper_confidence_bound(self, context, round):
         ucb_values = []
         for arm_id in range(self.n_arms):
             mu, sigma = self.gps[arm_id].predict(context.reshape(1, -1), return_std=True)
-            #beta = 2 * np.log(self.arm_counts[arm_id] * ((round+1)**2) * np.pi ** 2 / (6 * self.gamma))
-            beta = 2 * np.log(self.context_dim * round**2 * np.pi**2 * 1/(6*0.1))
+            print(f'guess round {round} ', mu)
+            beta = 2 * np.log(self.d * round**2 * np.pi**2 / (6 * 0.1))
             ucb = mu + np.sqrt(beta) * sigma
             ucb_values.append(ucb[0])
 
@@ -48,8 +45,7 @@ class GPUCB:
         lcb_values = []
         for arm_id in range(self.n_arms):
             mu, sigma = self.gps_c[arm_id].predict(context.reshape(1, -1), return_std=True)
-            #beta = 2 * np.log(self.arm_counts[arm_id] * ((round+1) ** 2) * np.pi ** 2 / (6 * self.gamma))
-            beta = 2 * np.log(self.context_dim * round**2 * np.pi**2 * 1/(6*0.1))
+            beta = 2 * np.log(self.d * round**2 * np.pi**2 * 1/(6*0.1))
             lcb = mu - np.sqrt(beta) * sigma
             lcb_values.append(lcb[0] + self.gamma)
 
@@ -59,6 +55,7 @@ class GPUCB:
     def select_arm(self, context, round):
         if round < self.n_arms:
             return round
+
         upper =self.calculate_upper_confidence_bound(context, round)
         lower =self.calculate_lower_confidence_bound(context, round)
         arm = np.argmax(upper/lower)
@@ -68,7 +65,6 @@ class GPUCB:
         self.arm_contexts[chosen_arm].append(context)
         self.arm_rewards[chosen_arm].append(reward)
         self.arm_cost[chosen_arm].append(cost)
-        self.arm_counts[chosen_arm] +=1
 
         if sum(len(v) for v in self.arm_contexts) < 500:
             self.gps[chosen_arm].fit(

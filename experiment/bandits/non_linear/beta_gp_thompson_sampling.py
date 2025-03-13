@@ -8,13 +8,13 @@ class Beta_GPTS:
         self.n_arms = n_arms
         self.n_features = context_dim
 
-        self.kernels = [C(1.0, (1e-3, 1e3)) *RBF(length_scale=0.05, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
+        self.kernels = [C(1.0, (1e-3, 1e3)) *RBF(length_scale=0.2, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
         self.gps = [
             MyGPR(kernel=kernel, alpha=1e-6, normalize_y=True, n_restarts_optimizer=10)
             for kernel in self.kernels
         ]
 
-        self.kernels_c = [C(1.0, (1e-3, 1e3)) * RBF(length_scale=0.05, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
+        self.kernels_c = [C(1.0, (1e-3, 1e3)) * RBF(length_scale=0.2, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
         self.gps_c = [
             MyGPR(kernel=kernel, alpha=1e-6, normalize_y=True, n_restarts_optimizer=10)
             for kernel in self.kernels_c
@@ -24,9 +24,9 @@ class Beta_GPTS:
         self.arm_rewards = [[] for _ in range(n_arms)]
         self.arm_costs = [[] for _ in range(n_arms)]
 
-        self.B = 0.2 #max kernel norm
+        self.B = 1 #max kernel norm
         self.R = 1#max reward
-        self.delta = delta # initialisierung
+        self.delta = delta
         self.gamma = 1e-8
         self.noise_var = 0.01
 
@@ -42,16 +42,20 @@ class Beta_GPTS:
         rewards = []
         costs = []
         for arm in range(self.n_arms):
-            mu, sigma = self.gps[arm].predict(context.reshape(1, -1), return_std=True)
-            mu_c, sigma_c = self.gps_c[arm].predict(context.reshape(1, -1), return_std=True)
+            mu, K_t = self.gps[arm].predict(context.reshape(1, -1), return_cov=True)
+            mu_c, K_t_c = self.gps_c[arm].predict(context.reshape(1, -1), return_cov=True)
 
-            gain = max(0.5 * np.log(1 + sigma ** 2 / self.noise_var**2), 1e-3)
-            gain_c = max(0.5 * np.log(1 + sigma_c ** 2 / self.noise_var**2), 1e-3)
+            noise  = self.gps[arm].alpha
+            sign, logdet = np.linalg.slogdet(np.identity(K_t.shape[0]) + K_t / noise)
+            noise_c = self.gps_c[arm].alpha
+            sign_c, logdet_c = np.linalg.slogdet(np.identity(K_t_c.shape[0]) + K_t_c / noise_c)
+
+            gain = max(0.5 * logdet, 1e-3)
+            gain_c = max(0.5 * logdet_c, 1e-3)
 
             scale = np.clip(1/gain, 1.0, self.arm_counts[arm])
             scale_c = np.clip(1/gain_c, 1.0, self.arm_counts[arm])
 
-            # Kombinieren von Mean und Bonus (hier als Beispiel Beta-Verteilung, ähnlich wie dein Ansatz)
             sampled_reward = np.random.beta(np.clip(scale *self.arm_counts[arm] * mu, self.gamma, None),
                                             np.clip(scale * self.arm_counts[arm] * (1-mu),self.gamma,None))
             sampled_cost = np.random.beta(np.clip(scale_c * self.arm_counts[arm] * mu_c, self.gamma, None),

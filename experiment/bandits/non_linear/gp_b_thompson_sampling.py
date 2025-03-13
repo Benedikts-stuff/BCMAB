@@ -8,13 +8,13 @@ class GPTS:
         self.n_arms = n_arms
         self.n_features = context_dim
 
-        self.kernels = [C(1.0, (1e-3, 1e3)) *RBF(length_scale=0.05, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
+        self.kernels = [C(1.0, (1e-3, 1e3)) *RBF(length_scale=0.2, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
         self.gps = [
             MyGPR(kernel=kernel, alpha=1e-6, normalize_y=True, n_restarts_optimizer=10)
             for kernel in self.kernels
         ]
 
-        self.kernels_c = [C(1.0, (1e-3, 1e3)) * RBF(length_scale=0.05, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
+        self.kernels_c = [C(1.0, (1e-3, 1e3)) * RBF(length_scale=0.2, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
         self.gps_c = [
             MyGPR(kernel=kernel, alpha=1e-6, normalize_y=True, n_restarts_optimizer=10)
             for kernel in self.kernels_c
@@ -24,14 +24,14 @@ class GPTS:
         self.arm_rewards = [[] for _ in range(n_arms)]
         self.arm_costs = [[] for _ in range(n_arms)]
 
-        self.B = 0.2 #max kernel norm
+        self.B = 1 #max kernel norm
         self.R = 1#max reward
         self.delta = delta # initialisierung
         self.gamma = 1e-8
         self.arm_counts = np.ones(n_arms)
 
-    def compute_beta_t(self, gain):
-        beta_t = self.B + self.R * np.sqrt(2*(gain + 1+ np.log(2/self.delta))) #gain is gamma
+    def compute_beta_t(self, round):
+        beta_t = 2 * np.log(2000 * round**2 * np.pi**2 * 1/(6*0.1))
         return beta_t
 
     def select_arm(self, context, round):
@@ -43,14 +43,12 @@ class GPTS:
         for arm in range(self.n_arms):
             mu, sigma = self.gps[arm].predict(context.reshape(1, -1), return_std=True)
             mu_c, sigma_c = self.gps_c[arm].predict(context.reshape(1, -1), return_std=True)
-            gain = 0.5 * np.log(1 + sigma ** 2 / 0.2**2)
-            gain_c = 0.5 * np.log(1 + sigma_c ** 2 / 0.2**2)
-            beta_t = self.compute_beta_t(gain)
-            beta_t_c = self.compute_beta_t(gain_c)
-            rewards.append(np.random.normal(np.clip(mu, 0, 1), beta_t * sigma))
-            costs.append(np.random.normal(np.clip(mu_c, self.gamma, 1), beta_t_c * sigma_c))
+            beta_t = self.compute_beta_t(round)
+            beta_t_c = self.compute_beta_t(round)
+            rewards.append(np.random.normal(mu, np.sqrt(beta_t) * sigma))
+            costs.append(np.random.normal(mu_c, np.sqrt(beta_t_c) * sigma_c))
 
-        ratio = np.array(rewards)/np.array(costs)
+        ratio = np.array(rewards)/(np.array(costs) + self.gamma)
         return np.argmax(ratio)
 
     def update(self, reward, cost, chosen_arm,  context):

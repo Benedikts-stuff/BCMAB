@@ -20,7 +20,6 @@ class TorLinCUCB:
 
 
     def select_arm(self, context, round):
-        A_inv = np.array([np.linalg.inv(self.A[a]) for a in range(self.n_arms)])
         expected_rewards = np.array([np.dot(self.theta_hat[a], context) for a in range(self.n_arms)])
         expected_cost = np.array([np.dot(self.theta_hat_c[a], context) for a in range(self.n_arms)])
         a= (round + 1)*np.log(round+1) +1

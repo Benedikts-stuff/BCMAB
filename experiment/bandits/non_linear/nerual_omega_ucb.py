@@ -16,12 +16,10 @@ class NeuralOmegaUCB:
         self.p = p
         self.z = 1
 
-        # Initialize models and optimizers
         self.models = [SingleArmNetwork(self.context_dim).double() for _ in range(self.n_arms)]
         self.optimizer = [optim.Adam(model.parameters(), lr=0.01) for model in self.models]
         self.criterion = nn.MSELoss()
 
-        # Models for cost
         self.models_c = [SingleArmNetwork(self.context_dim).double() for _ in range(self.n_arms)]
         self.optimizer_c = [optim.Adam(model.parameters(), lr=0.01) for model in self.models_c]
         self.criterion_c = nn.MSELoss()

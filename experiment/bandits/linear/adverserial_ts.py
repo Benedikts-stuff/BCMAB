@@ -9,7 +9,6 @@ class AdvThompsonSampling:
 
         self.gamma = 1e-8
 
-        # Initialisiere die Parameter für jeden Arm
         self.B = np.array([np.identity(self.n_features) for _ in range(self.n_arms)])
         self.f = [np.zeros(self.n_features) for _ in range(self.n_arms)]
         self.f_c = [np.zeros(self.n_features) for _ in range(self.n_arms)]
@@ -30,7 +29,7 @@ class AdvThompsonSampling:
         rewards = np.clip(np.array([np.dot(theta_hat_r[arm], context) for arm in range(self.n_arms)]), 0, 1)
         cost = np.clip(np.array([np.dot(theta_hat_c[arm], context) for arm in range(self.n_arms)]), self.gamma, 1)
 
-        if round % 200 == 0: self.reset()
+        if round % 300 == 0: self.reset()
 
         return np.argmax(rewards /cost)
 

@@ -25,7 +25,7 @@ class BudgetCB:
         epsilon = self.calculate_epsilon(t)
 
         if t < self.n_arms:
-            return t # spiele jeden arm 1 mal mindestens
+            return t
 
         values = []
         for i in range(self.n_arms):
@@ -33,12 +33,10 @@ class BudgetCB:
             mu_r = np.dot(A_inv, self.b_r[i])
             mu_c = np.dot(A_inv, self.b_c[i])
 
-            # Richtungsvektor in die entgegengesetzte Richtung von x
             direction = mu_c - context
             norm_direction = direction / np.linalg.norm(direction)
             v_c_min = mu_c + epsilon * norm_direction
 
-            # Richtungsvektor in Richtung von x
             direction = context - mu_r
             norm_direction = direction / np.linalg.norm(direction)
             v_r_max = mu_r + epsilon * norm_direction

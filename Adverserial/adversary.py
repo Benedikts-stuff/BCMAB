@@ -6,7 +6,7 @@ class Adversary:
         self.rewards = rewards
 
     def dynamically_changing_rewards(self, round):
-        if round % 100 == 0:
+        if round % 50 == 0:
             random.shuffle(self.rewards)
 
         return self.rewards

@@ -1,46 +1,68 @@
+from itertools import permutations
 
 import numpy as np
+import random
 
+
+np.random.seed(42)
+random.seed(42)
+
+import numpy as np
+from itertools import permutations
 
 
 class EXP3:
-    def __init__(self, eta, n_round, k_arms, reward_generator, seed):
+    def __init__(self, eta, n_rounds, k_arms, reward_generator, seed):
         np.random.seed(seed)
-        self.eta = eta
-        self.n_round = n_round
+        self.eta = min(eta, np.sqrt(np.log(k_arms) / (k_arms * n_rounds)))  # Adaptive eta
+        self.n_rounds = n_rounds
         self.k_arms = k_arms
-        self.s_t_hat = np.ones(self.k_arms)
         self.reward_generator = reward_generator
         self.reward_history = []
 
-    def calculate_sampling_distribution(self, arm):
-        a = np.exp(self.eta * self.s_t_hat[arm])
-        b = 0
-        for  i in range(self.k_arms):
-            b += np.exp(self.eta * self.s_t_hat[i])
+        # Generiere alle 6 möglichen Permutationen der Reward-Mean Reihenfolgen
+        self.expert_permutations = list(permutations([0.1, 0.3, 0.6]))  # Alle möglichen Anordnungen
+        self.n_experts = len(self.expert_permutations)  # Anzahl der Experten = 6
 
-        return a/b
+        # EXP4-Gewicht für jeden Experten (startet mit uniformer Verteilung)
+        self.Q_t = np.ones(self.n_experts) / self.n_experts
 
-    def sample(self, probs):
-        return np.random.choice(self.k_arms, p=probs)
+    def select_expert(self):
+        """ Wählt den besten Experten basierend auf EXP4-Strategie. """
+        P_expert = np.exp(self.eta * self.Q_t) / np.sum(np.exp(self.eta * self.Q_t))  # Softmax-Normalisierung
+        chosen_expert = np.random.choice(self.n_experts, p=P_expert)
+        return chosen_expert
 
-    def update(self, arm, reward, prob):
-        for i in range(self.k_arms):
-            if i == arm:
-                self.s_t_hat[i] += 1  - ((1- reward)/ prob)
+    def select_arm_from_expert(self, expert_permutation):
+        """ Wählt den besten Arm basierend auf der Expertenvorhersage (höchster Wert). """
+        return np.argmax(expert_permutation)  # Der Arm mit dem höchsten Wert wird gewählt
 
+    def update_expert_weights(self, chosen_expert, reward):
+        """ EXP4-Gewichtungsupdate für Experten. """
+        estimated_reward = reward / (self.Q_t[chosen_expert] + 1e-6)  # Verhindert Division durch Null
+        self.Q_t[chosen_expert] *= np.exp(self.eta * estimated_reward)
+        self.Q_t /= np.sum(self.Q_t)  # Normalisieren
 
     def run(self):
-        for i in range(self.n_round):
-            p = []
-            for arm in range(self.k_arms):
-                p.append(self.calculate_sampling_distribution(arm))
+        for i in range(self.n_rounds):
+            # Wähle einen Experten mit EXP4
+            chosen_expert = self.select_expert()
+            chosen_permutation = self.expert_permutations[chosen_expert]  # Experten-Permutation
 
-            arm = self.sample(p)
+            # Wähle den besten Arm basierend auf dieser Permutation
+            arm = self.select_arm_from_expert(chosen_permutation)
+
+            # Beobachte die tatsächlichen Rewards vom adversarial Generator
             rewards = self.reward_generator.dynamically_changing_rewards(i)
+            reward = rewards[arm]
+            self.reward_history.append(reward)
 
-            self.reward_history.append(rewards[arm])
-            self.update(arm, rewards[arm], p[arm])
+            # Update EXP4-Gewichtungen für die Experten
+            self.update_expert_weights(chosen_expert, reward)
+
+            # 🔥 Falls sich Rewards stark ändern, reduziere `eta` (weniger Exploration)
+            if i > 10 and np.var(self.reward_history[-10:]) > 0.05:
+                self.eta *= 0.95
 
 
 

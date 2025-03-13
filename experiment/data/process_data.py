@@ -47,63 +47,52 @@ class PreProcessData:
         stats = pd.get_dummies(self.df, columns=[GENDER], drop_first=False, dtype=int)
 
         scaler = MinMaxScaler()
-        stats[['age', 'interest1', 'interest2', 'interest3']] = scaler.fit_transform(
-            stats[['age', 'interest1', 'interest2', 'interest3']])
+
+        stats[['age', 'interest1', 'interest2', 'interest3', CPC]] = scaler.fit_transform(
+            stats[['age', 'interest1', 'interest2', 'interest3', CPC]]
+        )
 
         return stats
 
     def train_models(self, data: pd.DataFrame) -> dict:
         models = {}
         for campaign_id, group in data.groupby(CAMPAIGN_ID):
-            # Features und Zielvariablen definieren
             X = group[[AGE, GENDER_M, GENDER_F, INTEREST1]]
             y_reward = group[CTR]
             y_cost = group[SPENT]
 
-            # Train-Test-Split
             Xr_train, _, yr_train, _ = train_test_split(X, y_reward, test_size=0.2, random_state=42)
             Xc_train, _, yc_train, _ = train_test_split(X, y_cost, test_size=0.2, random_state=42)
 
-            # Modelle trainieren
             model_reward = LinearRegression().fit(Xr_train, yr_train)
             model_cost = LinearRegression().fit(Xc_train, yc_train)
 
-            # Modelle speichern
             models[campaign_id] = (model_reward, model_cost)
         return models
 
     def get_kde(self):
         df = self.df
 
-        # Kombiniere die vorbereiteten Daten zu einem Feature-Vektor
         feature_matrix = np.hstack([df[[GENDER_M, 'age', 'interest1', 'interest2', 'interest3']].values])
 
-        # Gewichtung mit impressions
         weights = df['impressions'].values
-        weights = weights / weights.sum()  # Normierung der Gewichte auf Summe 1
+        weights = weights / weights.sum()
 
-        # 4. Multivariate Kernel Density Estimation (KDE)
         kde = gaussian_kde(feature_matrix.T, bw_method=0.15,
-                           weights=weights)  # Transponieren, da gaussian_kde Zeilen als Samples erwartet
+                           weights=weights)
 
         return kde
 
     def train_gp_models_reward(self) -> list:
         df = self.df
 
-
-        # 5. Für jede campaign_id die Modelle trainieren
         models = []
 
         for campaign_id, group in df.groupby('campaign_id'):
-            # Definiere den Feature-Vektor – hier als Beispiel:
-            # Es werden die Spalten "gender_M", "age", "interest1", "interest2" und "interest3" verwendet.
             X = group[['gender_M', 'age', 'interest1', 'interest2', 'interest3']].values
 
-            # Zielvariable: CTR (angenommen, die Spalte heißt 'ctr')
             y = group[CTR].values
 
-            # Definiere den Kernel für den Gaussian Process
             kernel = C(1.0, (1e-3, 1e3)) * RBF(length_scale=1.0, length_scale_bounds=(1e-2, 1e2)) \
                      + WhiteKernel(noise_level=1e-5, noise_level_bounds=(1e-10, 1e1))
 
@@ -111,10 +100,8 @@ class PreProcessData:
                                           n_restarts_optimizer=10,
                                           random_state=42)
 
-            # Trainiere den GP für die aktuelle Kampagne
             gp.fit(X, y)
 
-            # Speichere das trainierte Modell im Dictionary
             models.append(gp)
 
         return models
@@ -123,18 +110,12 @@ class PreProcessData:
     def train_gp_models_cost(self) -> list:
         df = self.df
 
-
-        # 5. Für jede campaign_id die Modelle trainieren
         models = []
         for campaign_id, group in df.groupby('campaign_id'):
-            # Definiere den Feature-Vektor – hier als Beispiel:
-            # Es werden die Spalten "gender_M", "age", "interest1", "interest2" und "interest3" verwendet.
             X = group[['gender_M', 'age', 'interest1', 'interest2', 'interest3']].values
 
-            # Zielvariable: CTR (angenommen, die Spalte heißt 'ctr')
             y = group[CPC].values
 
-            # Definiere den Kernel für den Gaussian Process
             kernel = C(1.0, (1e-3, 1e3)) * RBF(length_scale=1.0, length_scale_bounds=(1e-2, 1e2)) \
                      + WhiteKernel(noise_level=1e-5, noise_level_bounds=(1e-10, 1e1))
 
@@ -142,10 +123,8 @@ class PreProcessData:
                                           n_restarts_optimizer=10,
                                           random_state=42)
 
-            # Trainiere den GP für die aktuelle Kampagne
             gp.fit(X, y)
 
-            # Speichere das trainierte Modell im Dictionary
             models.append(gp)
 
         return models

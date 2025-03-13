@@ -14,7 +14,6 @@ class Executor:
         self.bernoulli = bernoulli
 
     def run_all(self):
-        # Falls Datei schon existiert, vorher löschen, um frische Daten zu speichern
         if os.path.exists(self.filename):
             os.remove(self.filename)
 

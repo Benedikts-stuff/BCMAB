@@ -19,7 +19,6 @@ class XiaLinCUCB:
 
 
     def select_arm(self, context, round):
-        A_inv = np.array([np.linalg.inv(self.A[a]) for a in range(self.n_arms)])
         expected_rewards = np.array([np.dot(self.theta_hat[a], context) for a in range(self.n_arms)])
         expected_cost = np.array([np.dot(self.theta_hat_c[a], context) for a in range(self.n_arms)])
         epsilon_r = np.array([self.alpha * np.sqrt(np.log(round+1)/ self.arm_counts[arm]) for arm in range(self.n_arms)])

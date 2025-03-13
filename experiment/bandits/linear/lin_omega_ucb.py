@@ -37,9 +37,7 @@ class LinOmegaUCB:
         return upper
 
     def calculate_lower_confidence_bound(self, context, round):
-        """
-        Calculate the lower confidence bound for a given action and context.
-        """
+
         lower = []
         for i in range(self.n_arms):
             A_inv = np.linalg.inv(self.A[i])
@@ -57,7 +55,7 @@ class LinOmegaUCB:
             C = arm_count * mu_r**2
             x = np.sqrt((B**2 / (4 * A**2)) - (C / A))
             omega_c = (B / (2 * A)) - x
-            lower.append(np.clip(omega_c, self.gamma, None))
+            lower.append(omega_c + self.gamma)
 
         return lower
 

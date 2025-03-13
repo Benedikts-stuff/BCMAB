@@ -9,7 +9,6 @@ class ThompsonSampling:
 
         self.gamma = 1e-8
 
-        # Initialisiere die Parameter für jeden Arm
         self.B = np.array([np.identity(self.n_features) for _ in range(self.n_arms)])
         self.f = [np.zeros(self.n_features) for _ in range(self.n_arms)]
         self.f_c = [np.zeros(self.n_features) for _ in range(self.n_arms)]

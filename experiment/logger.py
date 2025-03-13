@@ -20,11 +20,10 @@ class Logger:
 
     def save_to_csv(self):
         if not self.logs:
-            return  # Falls keine neuen Logs vorhanden sind, nichts speichern
+            return
 
         df = pd.DataFrame(self.logs)
 
-        # Explizite Datentypen setzen
         dtype_mapping = {
             "algorithm": "string",
             "round": "int64",
@@ -39,6 +38,5 @@ class Logger:
 
         file_exists = os.path.isfile(self.filename)
 
-        # Speichere Daten im Append-Modus ('a'), falls Datei existiert, sonst erstelle mit Header
         df.to_csv(self.filename, index=False, mode='a', header=not file_exists)
-        self.logs = []  # Speicher freigeben
+        self.logs = []

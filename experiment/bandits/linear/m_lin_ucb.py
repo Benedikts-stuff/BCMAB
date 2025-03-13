@@ -11,7 +11,7 @@ class mLinUCB:
         self.arm_counts = np.ones(self.n_arms)
         self.A = np.array([np.identity(self.n_features) for _ in range(self.n_arms)])  # Covariance matrices for each arm
         self.b = np.zeros((self.n_arms, self.n_features))  # Linear predictors for each arm
-        self.theta_hat = np.zeros((self.n_arms, self.n_features))  # Estimated theta for each arm (for debugging)
+        self.theta_hat = np.zeros((self.n_arms, self.n_features))  # Estimated theta for each arm
 
         #cost model
         self.b_c = np.zeros((self.n_arms, self.n_features))  # Linear predictors for each arm

@@ -10,13 +10,13 @@ class GPWUCB:
         self.beta_t = 1
         self.gamma= 1e-8
 
-        self.kernels = [C(1.0, (1e-3, 1e3)) *RBF(length_scale=0.05, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
+        self.kernels = [C(1.0, (1e-3, 1e3)) *RBF(length_scale=0.2, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
         self.gps = [
             MyGPR(kernel=kernel, alpha=1e-6, normalize_y=True, n_restarts_optimizer=10)
             for kernel in self.kernels
         ]
 
-        self.kernels_c = [C(1.0, (1e-3, 1e3)) * RBF(length_scale=0.05, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
+        self.kernels_c = [C(1.0, (1e-3, 1e3)) * RBF(length_scale=0.2, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
         self.gps_c = [
             MyGPR(kernel=kernel, alpha=1e-6, normalize_y=True, n_restarts_optimizer=10)
             for kernel in self.kernels_c
@@ -32,16 +32,14 @@ class GPWUCB:
 
 
     def calculate_upper_confidence_bound(self, context, round):
-        """
-        Calculate the upper confidence bound for a given action and context.
-        """
+
         upper =[]
         for i in range(self.n_arms):
             mu_r,sigma= self.gps[i].predict(context.reshape(1, -1), return_std=True)
             arm_count = self.arm_counts[i]
             z = np.sqrt(2* self.p* np.log(round + 2))
-            eta = sigma**2/((1-mu_r)*mu_r)
-            #eta = 1
+            #eta = sigma**2/((1-mu_r)*mu_r)
+            eta = 1
 
 
             A = arm_count + z**2 * eta
@@ -52,7 +50,6 @@ class GPWUCB:
             ucb = np.clip((B/(2*A)) + gain * x, 0, 1)
             upper.append(ucb[0])
 
-        # Adjust for cost and return estimated reward per cost ratio
         return np.array(upper)
 
     def calculate_lower_confidence_bound(self,context, round):
@@ -61,8 +58,8 @@ class GPWUCB:
             mu_c,sigma= self.gps_c[i].predict(context.reshape(1, -1), return_std=True)
             arm_count = self.arm_counts[i]
             z = np.sqrt(2* self.p* np.log(round + 2))
-            eta = sigma**2/((1-mu_c)*mu_c)
-            #eta = 1
+            #eta = sigma**2/((1-mu_c)*mu_c)
+            eta = 1
 
             A = arm_count + z**2 * eta
             B = 2*arm_count*mu_c + z**2 * eta # eig. * (M-m) aber das ist hier gleich (1-0)

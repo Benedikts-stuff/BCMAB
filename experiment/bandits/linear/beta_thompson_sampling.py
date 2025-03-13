@@ -11,7 +11,6 @@ class BetaThompsonSampling:
         self.arm_counts = np.ones(self.n_arms)
         self.gamma = 1e-8
 
-        # Initialisiere die Parameter für jeden Arm
         self.B = np.array([np.identity(self.n_features) for _ in range(self.n_arms)])
         self.f = [np.zeros(self.n_features) for _ in range(self.n_arms)]
         self.f_c = [np.zeros(self.n_features) for _ in range(self.n_arms)]
@@ -23,8 +22,7 @@ class BetaThompsonSampling:
         if round < self.n_arms:
             return round
 
-        # anstatt self.arm_counts[arm] nehmen für bessere perfromance,
-        # für bernoulli bandits rewards self.arm_counts[arm] mal bernoulli samplen und summieren
+
         B_inv = np.array([np.linalg.inv(self.B[a]) for a in range(self.n_arms)])
         uncertainty = np.array([context.dot(B_inv[i]).dot(context)for i in range(self.n_arms)])
 

@@ -25,10 +25,11 @@ class LinFirst:
             return np.argmax(expected_rewards / (expected_cost + self.gamma))
 
     def update(self, reward, cost, chosen_arm, context):
-        self.B[chosen_arm] += np.outer(context, context)
-        self.f[chosen_arm] += reward * context
-        self.f_c[chosen_arm] += cost * context
-        self.theta_hat[chosen_arm] = np.linalg.inv(self.B[chosen_arm]).dot(self.f[chosen_arm])
-        self.theta_hat_c[chosen_arm] = np.linalg.inv(self.B[chosen_arm]).dot(self.f_c[chosen_arm])
-        self.exploration_budget -= cost
-        self.arm_counts[chosen_arm] += 1
+        if self.exploration_budget > 0:
+            self.B[chosen_arm] += np.outer(context, context)
+            self.f[chosen_arm] += reward * context
+            self.f_c[chosen_arm] += cost * context
+            self.theta_hat[chosen_arm] = np.linalg.inv(self.B[chosen_arm]).dot(self.f[chosen_arm])
+            self.theta_hat_c[chosen_arm] = np.linalg.inv(self.B[chosen_arm]).dot(self.f_c[chosen_arm])
+            self.exploration_budget -= cost
+            self.arm_counts[chosen_arm] += 1
