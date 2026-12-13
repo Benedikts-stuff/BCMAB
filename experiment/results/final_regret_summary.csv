@@ -1,0 +1,179 @@
+log_file,setting,family,algorithm,n_runs,final_regret_mean,final_regret_std,ci95_halfwidth,rerun_check
+experiment_exp4_logs_linear_Adverserial.csv,adversarial,exp4,Adversarial Thompson Sampling,20,108.73111610412597,13.827238278439118,6.060054367408698,not checked
+experiment_exp4_logs_linear_Adverserial.csv,adversarial,exp4,EXP4,20,232.55289535522462,77.83081293223769,34.11085773826843,not checked
+experiment_exp4_logs_linear_bernoulli_hybrid.csv,linear_bernoulli,exp4,$\beta$-TS,50,308.7668399810791,141.10605489462304,39.11260292672791,identical (seeds 0-2)
+experiment_exp4_logs_linear_bernoulli_hybrid.csv,linear_bernoulli,exp4,EXP4,50,272.1402697753906,66.19900785500333,18.349428805940995,not checked
+experiment_exp4_logs_linear_bernoulli_hybrid.csv,linear_bernoulli,exp4,GP $\omega$-UCB,50,359.64986328125,96.55833363013286,26.764604576056485,not checked
+experiment_exp4_logs_linear_bernoulli_hybrid.csv,linear_bernoulli,exp4,GP First,50,363.37157348632815,93.44466602517933,25.901539948749665,not checked
+experiment_exp4_logs_linear_bernoulli_hybrid.csv,linear_bernoulli,exp4,GP TS Chowdhury,50,388.04496673583986,103.90359264173506,28.800606499073286,not checked
+experiment_exp4_logs_linear_bernoulli_hybrid.csv,linear_bernoulli,exp4,GP TS Srinivas,50,388.4472882080078,104.3783940177621,28.93221472597381,not checked
+experiment_exp4_logs_linear_bernoulli_hybrid.csv,linear_bernoulli,exp4,GP b-Greedy,50,362.0074841308594,92.91898775720286,25.755829366890307,not checked
+experiment_exp4_logs_linear_bernoulli_hybrid.csv,linear_bernoulli,exp4,Lin $\omega$-UCB,50,128.17620025634767,44.81081857232494,12.420925203740332,identical (seeds 0-2)
+experiment_exp4_logs_linear_bernoulli_hybrid.csv,linear_bernoulli,exp4,c-LinUCB Xia,50,152.73683448791505,72.14586654993522,19.997813937039247,identical (seeds 0-2)
+experiment_exp4_logs_linear_beta_bernoulli_hybrid.csv,linear_beta_bernoulli,exp4,$\beta$-TS,50,389.2790592956543,253.9771303673874,70.39886885043914,identical (seeds 0-2)
+experiment_exp4_logs_linear_beta_bernoulli_hybrid.csv,linear_beta_bernoulli,exp4,EXP4,50,345.4880090332031,91.26990076765304,25.29872577440405,not checked
+experiment_exp4_logs_linear_beta_bernoulli_hybrid.csv,linear_beta_bernoulli,exp4,GP $\omega$-UCB,50,441.74037078857424,122.47558418479785,33.948499913886934,not checked
+experiment_exp4_logs_linear_beta_bernoulli_hybrid.csv,linear_beta_bernoulli,exp4,GP First,50,455.4989709472656,126.6584906412753,35.107942429901065,not checked
+experiment_exp4_logs_linear_beta_bernoulli_hybrid.csv,linear_beta_bernoulli,exp4,GP TS Chowdhury,50,504.8125830078125,179.72126709410693,49.81619366078724,not checked
+experiment_exp4_logs_linear_beta_bernoulli_hybrid.csv,linear_beta_bernoulli,exp4,GP TS Srinivas,50,504.64174072265627,180.07203793994682,49.913422378731724,not checked
+experiment_exp4_logs_linear_beta_bernoulli_hybrid.csv,linear_beta_bernoulli,exp4,GP b-Greedy,50,460.2945706176758,132.20723941413584,36.64597712058203,not checked
+experiment_exp4_logs_linear_beta_bernoulli_hybrid.csv,linear_beta_bernoulli,exp4,Lin $\omega$-UCB,50,138.1161190032959,50.42160987024085,13.976157204975225,identical (seeds 0-2)
+experiment_exp4_logs_linear_beta_bernoulli_hybrid.csv,linear_beta_bernoulli,exp4,c-LinUCB Xia,50,167.83194129943848,83.60815487661482,23.174998164093786,identical (seeds 0-2)
+experiment_exp4_logs_linear_beta_hybrid.csv,linear_beta,exp4,$\beta$-TS,50,14.900710372924804,3.4437885318969794,0.9545694797597131,identical (seeds 0-2)
+experiment_exp4_logs_linear_beta_hybrid.csv,linear_beta,exp4,EXP4,50,17.136937732696534,6.078077992255912,1.6847572646427094,not checked
+experiment_exp4_logs_linear_beta_hybrid.csv,linear_beta,exp4,GP $\omega$-UCB,50,45.74742299795151,98.51236399174167,27.306234158836972,not checked
+experiment_exp4_logs_linear_beta_hybrid.csv,linear_beta,exp4,GP First,50,42.02777198791504,13.786207324937395,3.821341709032299,not checked
+experiment_exp4_logs_linear_beta_hybrid.csv,linear_beta,exp4,GP TS Chowdhury,50,11.583536157608032,4.376908845834008,1.213217234805648,not checked
+experiment_exp4_logs_linear_beta_hybrid.csv,linear_beta,exp4,GP TS Srinivas,50,13.533457126617431,6.537572972258487,1.8121227750248605,not checked
+experiment_exp4_logs_linear_beta_hybrid.csv,linear_beta,exp4,GP b-Greedy,50,19.349553804397583,6.663883527690955,1.8471342747353017,not checked
+experiment_exp4_logs_linear_beta_hybrid.csv,linear_beta,exp4,Lin $\omega$-UCB,50,12.139973344802856,6.276730675317717,1.73982097908592,identical (seeds 0-2)
+experiment_exp4_logs_linear_beta_hybrid.csv,linear_beta,exp4,c-LinUCB Xia,50,7.540111532211304,3.986659263039124,1.1050455692766503,identical (seeds 0-2)
+experiment_exp4_logs_linear_hybrid.csv,linear,exp4,$\beta$-TS,50,13.628842029571533,2.4116537526112394,0.6684763151593937,identical (seeds 0-2)
+experiment_exp4_logs_linear_hybrid.csv,linear,exp4,EXP4,50,9.11885272026062,2.43269493791284,0.6743086341652916,identical (seed 0)
+experiment_exp4_logs_linear_hybrid.csv,linear,exp4,GP TS Chowdhury,50,9.12279803276062,2.1725013595125753,0.6021866538317475,identical (seed 0)
+experiment_exp4_logs_linear_hybrid.csv,linear,exp4,GP TS Srinivas,50,10.438579626083374,2.422121520871701,0.6713778324883714,identical (seed 0)
+experiment_exp4_logs_linear_hybrid.csv,linear,exp4,GP b-Greedy,50,15.238776769638061,4.524366634595221,1.2540904485354043,identical (seed 0)
+experiment_exp4_logs_linear_hybrid.csv,linear,exp4,Lin $\omega$-UCB,50,9.489471063613891,1.8841142796258068,0.5222498335922955,identical (seeds 0-2)
+experiment_exp4_logs_linear_hybrid.csv,linear,exp4,Neural b-Greedy,50,29.940504417419433,8.04647559528922,2.230369243567779,identical (seed 0)
+experiment_exp4_logs_linear_hybrid.csv,linear,exp4,c-LinUCB Xia,50,5.105130519866943,2.0953508187455543,0.5808016149767081,identical (seeds 0-2)
+experiment_exp4_logs_linear_hybrid2.csv,linear,exp4,EXP4,20,9.460543704032897,2.7775297643848553,1.217306091087928,identical (seed 0)
+experiment_exp4_logs_linear_hybrid2.csv,linear,exp4,GP First,20,30.379616212844848,10.638417466389475,4.662492027062117,identical (seed 0)
+experiment_exp4_logs_linear_hybrid2.csv,linear,exp4,GP TS Chowdhury,20,8.863011479377747,2.0701727756308452,0.907293222090078,identical (seed 0)
+experiment_exp4_logs_linear_hybrid2.csv,linear,exp4,GP TS Srinivas,20,10.017981481552123,2.1267909350978322,0.9321072245425827,identical (seed 0)
+experiment_exp4_logs_linear_hybrid2.csv,linear,exp4,GP b-Greedy,20,15.036241912841797,5.381952050002081,2.358744484548004,identical (seed 0)
+experiment_exp4_logs_linear_hybrid2.csv,linear,exp4,c-LinUCB Xia,20,5.201583504676819,2.042042850576451,0.8949647388638524,identical (seeds 0-2)
+experiment_exp4_logs_non_linear_hybrid.csv,non_linear,exp4,$\beta$-TS,50,51.54787349700928,18.819432921270614,5.216480665592597,identical (seeds 0-2)
+experiment_exp4_logs_non_linear_hybrid.csv,non_linear,exp4,EXP4,50,33.20462787628174,9.264814372349026,2.5680755230960526,identical (seed 0)
+experiment_exp4_logs_non_linear_hybrid.csv,non_linear,exp4,GP TS Chowdhury,50,30.36733097076416,6.267722930200114,1.737324159524824,identical (seed 0)
+experiment_exp4_logs_non_linear_hybrid.csv,non_linear,exp4,GP TS Srinivas,50,38.49604156494141,8.990260825033213,2.491973162454566,identical (seed 0)
+experiment_exp4_logs_non_linear_hybrid.csv,non_linear,exp4,GP b-Greedy,50,20.90062952041626,5.541191691204515,1.5359399745164644,identical (seed 0)
+experiment_exp4_logs_non_linear_hybrid.csv,non_linear,exp4,Lin $\omega$-UCB,50,50.14676223754883,15.424084982432369,4.275338233192803,identical (seeds 0-2)
+experiment_exp4_logs_non_linear_hybrid.csv,non_linear,exp4,Neural b-Greedy,50,39.1114005279541,9.324557809842354,2.5846355590909598,identical (seed 0)
+experiment_exp4_logs_non_linear_hybrid.csv,non_linear,exp4,c-LinUCB Xia,50,50.690958976745605,18.431704200045044,5.109007747241156,identical (seeds 0-2)
+experiment_logs_facebook_thompson.csv,facebook,thompson,$\beta$-TS,50,13.032798614501953,0.898615133020918,0.24908340686048946,identical (seeds 0-2)
+experiment_logs_facebook_thompson.csv,facebook,thompson,Contextual TS,50,20.81981113433838,1.1803497530359293,0.32717625930108035,identical (seeds 0-2)
+experiment_logs_facebook_thompson.csv,facebook,thompson,Contextual c-TS,50,18.681630668640135,1.2883792296347094,0.3571205024857244,identical (seeds 0-2)
+experiment_logs_facebook_thompson.csv,facebook,thompson,GP $\beta$-TS,50,6.937140274047851,0.604553624118741,0.16757371514446384,identical (seed 0)
+experiment_logs_facebook_thompson.csv,facebook,thompson,GP TS Chowdhury,50,2.4635809421539308,1.242948102512415,0.3445276365241964,identical (seed 0)
+experiment_logs_facebook_thompson.csv,facebook,thompson,GP TS Srinivas,50,3.511323862075806,1.9057010308833493,0.5282333757659097,identical (seed 0)
+experiment_logs_facebook_ucb.csv,facebook,ucb,GP $\omega$-UCB,50,4.1594597482681275,0.5184907641462988,0.14371830744169353,identical (seed 0)
+experiment_logs_facebook_ucb.csv,facebook,ucb,GP UCB,50,6.07184211730957,5.838284327403009,1.6182898518535094,identical (seed 0)
+experiment_logs_facebook_ucb.csv,facebook,ucb,Lin $\omega$-UCB,50,27.02174800872803,1.2954689958703345,0.3590856854243617,identical (seeds 0-2)
+experiment_logs_facebook_ucb.csv,facebook,ucb,LinUCB,50,177.48667694091796,18.55038740752772,5.141905053964153,identical (seeds 0-2)
+experiment_logs_facebook_ucb.csv,facebook,ucb,LinUCB Tor,50,147.85447692871094,31.71179860156715,8.79006211123776,identical (seeds 0-2)
+experiment_logs_facebook_ucb.csv,facebook,ucb,Neural $\omega$-UCB,50,20.951645927429198,1.101763995273208,0.30539339859134845,identical (seed 0)
+experiment_logs_facebook_ucb.csv,facebook,ucb,budget CB,50,10.644198236465455,3.6157496846198036,1.002234679458571,identical (seeds 0-2)
+experiment_logs_facebook_ucb.csv,facebook,ucb,c-LinUCB Tor,50,40.83212707519531,6.153196797051363,1.7055791350187823,identical (seeds 0-2)
+experiment_logs_facebook_ucb.csv,facebook,ucb,c-LinUCB Xia,50,10.478863506317138,2.1205346304188804,0.5877822114287591,identical (seeds 0-2)
+experiment_logs_facebook_ucb.csv,facebook,ucb,i-GP UCB,50,10.159520671367645,34.40173677951183,9.53567493366389,identical (seed 0)
+experiment_logs_facebook_ucb.csv,facebook,ucb,m-LinUCB Xia,50,15.178408069610596,2.4143995176381794,0.6692374023948705,identical (seeds 0-2)
+experiment_logs_linear_bernoulli_greedy.csv,linear_bernoulli,greedy,GP First,50,365.16206817626954,94.46459977754617,26.18425116123224,not checked
+experiment_logs_linear_bernoulli_greedy.csv,linear_bernoulli,greedy,Linear $\epsilon$-First,50,246.70374694824218,89.85193918962314,24.905686877467577,identical (seeds 0-2)
+experiment_logs_linear_bernoulli_greedy.csv,linear_bernoulli,greedy,Linear $\epsilon$-Greedy,50,152.44522567749024,38.92847074631921,10.790421573210226,identical (seeds 0-2)
+experiment_logs_linear_bernoulli_greedy.csv,linear_bernoulli,greedy,Linear b-Greedy,50,151.41733940124513,64.62542126338126,17.91325285605068,identical (seeds 0-2)
+experiment_logs_linear_bernoulli_greedy.csv,linear_bernoulli,greedy,Neural b-Greedy,50,325.5102517700195,78.90778277928887,21.872121490319053,not checked
+experiment_logs_linear_bernoulli_thompson.csv,linear_bernoulli,thompson,$\beta$-TS,50,308.7668399810791,141.10605489462304,39.11260292672791,identical (seeds 0-2)
+experiment_logs_linear_bernoulli_thompson.csv,linear_bernoulli,thompson,Contextual TS,50,202.1889385986328,92.71018579018097,25.69795241446225,identical (seeds 0-2)
+experiment_logs_linear_bernoulli_thompson.csv,linear_bernoulli,thompson,Contextual c-TS,50,196.85584808349608,101.22783016349237,28.058922980134994,identical (seeds 0-2)
+experiment_logs_linear_bernoulli_thompson.csv,linear_bernoulli,thompson,GP $\beta$-TS,50,377.4409338378906,115.65140054179463,32.05693271411522,not checked
+experiment_logs_linear_bernoulli_thompson.csv,linear_bernoulli,thompson,GP TS Chowdhury,50,388.04496673583986,103.90359264173506,28.800606499073286,not checked
+experiment_logs_linear_bernoulli_thompson.csv,linear_bernoulli,thompson,GP TS Srinivas,50,388.47456726074216,104.18376765830968,28.878267051495754,not checked
+experiment_logs_linear_bernoulli_ucb.csv,linear_bernoulli,ucb,GP $\omega$-UCB,50,366.39991943359377,106.63088395002438,29.556573080991388,not checked
+experiment_logs_linear_bernoulli_ucb.csv,linear_bernoulli,ucb,GP UCB,50,380.2501062011719,104.25427846914619,28.897811651111624,not checked
+experiment_logs_linear_bernoulli_ucb.csv,linear_bernoulli,ucb,Lin $\omega$-UCB,50,128.17620025634767,44.81081857232494,12.420925203740332,identical (seeds 0-2)
+experiment_logs_linear_bernoulli_ucb.csv,linear_bernoulli,ucb,LinUCB,50,294.96285293579103,80.43768331458422,22.296188283193974,identical (seeds 0-2)
+experiment_logs_linear_bernoulli_ucb.csv,linear_bernoulli,ucb,LinUCB Tor,50,221.5563638305664,59.65987664150014,16.5368741084794,identical (seeds 0-2)
+experiment_logs_linear_bernoulli_ucb.csv,linear_bernoulli,ucb,Neural $\omega$-UCB,50,315.6707693481445,81.61672351248644,22.623001552331424,not checked
+experiment_logs_linear_bernoulli_ucb.csv,linear_bernoulli,ucb,budget CB,50,250.50983039855956,111.14827620148765,30.80873032915277,identical (seeds 0-2)
+experiment_logs_linear_bernoulli_ucb.csv,linear_bernoulli,ucb,c-LinUCB Tor,50,121.1730150604248,54.376600713671216,15.072424736183988,identical (seeds 0-2)
+experiment_logs_linear_bernoulli_ucb.csv,linear_bernoulli,ucb,c-LinUCB Xia,50,152.73683448791505,72.14586654993522,19.997813937039247,identical (seeds 0-2)
+experiment_logs_linear_bernoulli_ucb.csv,linear_bernoulli,ucb,i-GP UCB,50,383.9922024536133,112.90568172525289,31.295858287507215,not checked
+experiment_logs_linear_bernoulli_ucb.csv,linear_bernoulli,ucb,m-LinUCB Xia,50,136.3322459411621,63.23106668201902,17.52675748474565,identical (seeds 0-2)
+experiment_logs_linear_beta_bernoulli_greedy.csv,linear_beta_bernoulli,greedy,GP First,50,455.54933349609377,126.53005617576477,35.07234221235284,not checked
+experiment_logs_linear_beta_bernoulli_greedy.csv,linear_beta_bernoulli,greedy,Linear $\epsilon$-First,50,307.6800540161133,106.41311266640714,29.496209960845157,identical (seeds 0-2)
+experiment_logs_linear_beta_bernoulli_greedy.csv,linear_beta_bernoulli,greedy,Linear $\epsilon$-Greedy,50,191.82438858032228,58.60036573173795,16.243192667658082,identical (seeds 0-2)
+experiment_logs_linear_beta_bernoulli_greedy.csv,linear_beta_bernoulli,greedy,Linear b-Greedy,50,157.49211585998535,53.86559992838539,14.930782544960824,identical (seeds 0-2)
+experiment_logs_linear_beta_bernoulli_greedy.csv,linear_beta_bernoulli,greedy,Neural b-Greedy,50,401.02020874023435,128.7363103746437,35.683884675931886,not checked
+experiment_logs_linear_beta_bernoulli_thompson.csv,linear_beta_bernoulli,thompson,$\beta$-TS,50,389.2790592956543,253.9771303673874,70.39886885043914,identical (seeds 0-2)
+experiment_logs_linear_beta_bernoulli_thompson.csv,linear_beta_bernoulli,thompson,Contextual TS,50,193.729151763916,71.75955274997571,19.89073321485326,identical (seeds 0-2)
+experiment_logs_linear_beta_bernoulli_thompson.csv,linear_beta_bernoulli,thompson,Contextual c-TS,50,221.32839584350586,103.72426197816962,28.750898575186813,identical (seeds 0-2)
+experiment_logs_linear_beta_bernoulli_thompson.csv,linear_beta_bernoulli,thompson,GP $\beta$-TS,50,470.54725692749025,146.866645368232,40.70935714103871,not checked
+experiment_logs_linear_beta_bernoulli_thompson.csv,linear_beta_bernoulli,thompson,GP TS Chowdhury,50,504.8125830078125,179.72126709410693,49.81619366078724,not checked
+experiment_logs_linear_beta_bernoulli_thompson.csv,linear_beta_bernoulli,thompson,GP TS Srinivas,50,505.08707611083986,180.28703653844005,49.97301694977226,not checked
+experiment_logs_linear_beta_bernoulli_ucb.csv,linear_beta_bernoulli,ucb,GP $\omega$-UCB,50,451.5576281738281,123.78852072655597,34.31242735600929,not checked
+experiment_logs_linear_beta_bernoulli_ucb.csv,linear_beta_bernoulli,ucb,GP UCB,50,526.3974951171875,214.89480909433527,59.56580208693807,not checked
+experiment_logs_linear_beta_bernoulli_ucb.csv,linear_beta_bernoulli,ucb,Lin $\omega$-UCB,50,138.1161190032959,50.42160987024085,13.976157204975225,identical (seeds 0-2)
+experiment_logs_linear_beta_bernoulli_ucb.csv,linear_beta_bernoulli,ucb,LinUCB,50,397.9286624145508,162.79942411710573,45.12569809245633,identical (seeds 0-2)
+experiment_logs_linear_beta_bernoulli_ucb.csv,linear_beta_bernoulli,ucb,LinUCB Tor,50,314.06090423583987,221.55146066136427,61.41093176445064,identical (seeds 0-2)
+experiment_logs_linear_beta_bernoulli_ucb.csv,linear_beta_bernoulli,ucb,Neural $\omega$-UCB,50,395.52088287353513,144.01503788658587,39.91893187391743,not checked
+experiment_logs_linear_beta_bernoulli_ucb.csv,linear_beta_bernoulli,ucb,budget CB,50,301.52768814086915,185.77013192193786,51.49285344937734,identical (seeds 0-2)
+experiment_logs_linear_beta_bernoulli_ucb.csv,linear_beta_bernoulli,ucb,c-LinUCB Tor,50,133.33070671081543,47.361201275898416,13.127855222232863,identical (seeds 0-2)
+experiment_logs_linear_beta_bernoulli_ucb.csv,linear_beta_bernoulli,ucb,c-LinUCB Xia,50,167.83194129943848,83.60815487661482,23.174998164093786,identical (seeds 0-2)
+experiment_logs_linear_beta_bernoulli_ucb.csv,linear_beta_bernoulli,ucb,i-GP UCB,50,497.73345016479493,156.9207945202655,43.496225102468536,not checked
+experiment_logs_linear_beta_bernoulli_ucb.csv,linear_beta_bernoulli,ucb,m-LinUCB Xia,50,146.29337310791016,58.04842888279897,16.090203578498862,identical (seeds 0-2)
+experiment_logs_linear_beta_greedy.csv,linear_beta,greedy,GP First,50,42.078557891845705,13.780376751250932,3.819725556461072,not checked
+experiment_logs_linear_beta_greedy.csv,linear_beta,greedy,Linear $\epsilon$-First,50,52.06159854888916,19.390973364626397,5.3749035938945395,identical (seeds 0-2)
+experiment_logs_linear_beta_greedy.csv,linear_beta,greedy,Linear $\epsilon$-Greedy,50,69.55222370147705,32.35680979900123,8.968850093563344,identical (seeds 0-2)
+experiment_logs_linear_beta_greedy.csv,linear_beta,greedy,Linear b-Greedy,50,21.937196521759034,9.242201156196066,2.5618074593694637,identical (seeds 0-2)
+experiment_logs_linear_beta_greedy.csv,linear_beta,greedy,Neural b-Greedy,50,34.42320037841797,9.049613222294223,2.5084248076270774,not checked
+experiment_logs_linear_beta_thompson.csv,linear_beta,thompson,$\beta$-TS,50,14.900710372924804,3.4437885318969794,0.9545694797597131,identical (seeds 0-2)
+experiment_logs_linear_beta_thompson.csv,linear_beta,thompson,Contextual TS,50,23.085309791564942,4.089432728343976,1.133532920459946,identical (seeds 0-2)
+experiment_logs_linear_beta_thompson.csv,linear_beta,thompson,Contextual c-TS,50,15.461152439117432,2.8451105720730085,0.7886244156654378,identical (seeds 0-2)
+experiment_logs_linear_beta_thompson.csv,linear_beta,thompson,GP $\beta$-TS,50,19.444859943389893,6.359345826920879,1.7627207307854413,not checked
+experiment_logs_linear_beta_thompson.csv,linear_beta,thompson,GP TS Chowdhury,50,11.583536157608032,4.376908845834008,1.213217234805648,not checked
+experiment_logs_linear_beta_thompson.csv,linear_beta,thompson,GP TS Srinivas,50,15.850196704864501,6.422966015429568,1.7803553473376665,not checked
+experiment_logs_linear_beta_ucb.csv,linear_beta,ucb,GP $\omega$-UCB,50,9.443891706466674,3.426590936612966,0.9498025495515053,not checked
+experiment_logs_linear_beta_ucb.csv,linear_beta,ucb,GP UCB,50,335.36849152565003,251.86797910326626,69.81424194716712,not checked
+experiment_logs_linear_beta_ucb.csv,linear_beta,ucb,Lin $\omega$-UCB,50,12.139973344802856,6.276730675317717,1.73982097908592,identical (seeds 0-2)
+experiment_logs_linear_beta_ucb.csv,linear_beta,ucb,LinUCB,50,346.39037536621095,137.34572608047696,38.07029295717016,identical (seeds 0-2)
+experiment_logs_linear_beta_ucb.csv,linear_beta,ucb,LinUCB Tor,50,229.85387573242187,129.2353135789293,35.82220130736888,identical (seeds 0-2)
+experiment_logs_linear_beta_ucb.csv,linear_beta,ucb,Neural $\omega$-UCB,50,29.59169734954834,14.026935978343134,3.8880682874259476,not checked
+experiment_logs_linear_beta_ucb.csv,linear_beta,ucb,budget CB,50,85.48626172065735,114.61836227311707,31.77058911503243,identical (seeds 0-2)
+experiment_logs_linear_beta_ucb.csv,linear_beta,ucb,c-LinUCB Tor,50,29.480118827819823,21.344045835855223,5.91626766300797,identical (seeds 0-2)
+experiment_logs_linear_beta_ucb.csv,linear_beta,ucb,c-LinUCB Xia,50,7.540111532211304,3.986659263039124,1.1050455692766503,identical (seeds 0-2)
+experiment_logs_linear_beta_ucb.csv,linear_beta,ucb,i-GP UCB,50,329.21547572135927,203.8787263986405,56.51229975065295,not checked
+experiment_logs_linear_beta_ucb.csv,linear_beta,ucb,m-LinUCB Xia,50,14.037246284484864,10.930100823668242,3.029669377295645,identical (seeds 0-2)
+experiment_logs_linear_greedy.csv,linear,greedy,GP First,50,31.44526823043823,9.392651892333408,2.603510275786295,differs (seed 0)
+experiment_logs_linear_greedy.csv,linear,greedy,Linear $\epsilon$-First,50,39.58900991439819,11.045071480314382,3.0615376174288116,identical (seeds 0-2)
+experiment_logs_linear_greedy.csv,linear,greedy,Linear $\epsilon$-Greedy,50,54.08102367401123,19.359506422347465,5.366181402493233,identical (seeds 0-2)
+experiment_logs_linear_greedy.csv,linear,greedy,Linear b-Greedy,50,17.193508853912352,5.595888316204035,1.551101105458974,identical (seeds 0-2)
+experiment_logs_linear_greedy.csv,linear,greedy,Neural b-Greedy,50,29.940504417419433,8.04647559528922,2.230369243567779,identical (seed 0)
+experiment_logs_linear_thompson.csv,linear,thompson,$\beta$-TS,50,13.628842029571533,2.4116537526112394,0.6684763151593937,identical (seeds 0-2)
+experiment_logs_linear_thompson.csv,linear,thompson,Contextual TS,50,22.00219856262207,2.6193071224696705,0.7260348926969424,identical (seeds 0-2)
+experiment_logs_linear_thompson.csv,linear,thompson,Contextual c-TS,50,14.2512593460083,2.2629557659480737,0.6272593361098155,identical (seeds 0-2)
+experiment_logs_linear_thompson.csv,linear,thompson,GP $\beta$-TS,50,17.612233180999755,2.328610298174276,0.6454578439713046,identical (seed 0)
+experiment_logs_linear_thompson.csv,linear,thompson,GP TS Chowdhury,50,9.12279803276062,2.1725013595125753,0.6021866538317475,identical (seed 0)
+experiment_logs_linear_thompson.csv,linear,thompson,GP TS Srinivas,50,11.933159942626952,2.957258724410556,0.8197102975194832,differs (seed 0)
+experiment_logs_linear_ucb.csv,linear,ucb,GP $\omega$-UCB,50,7.729535760879517,1.662056179539613,0.4606984685440627,identical (seed 0)
+experiment_logs_linear_ucb.csv,linear,ucb,GP UCB,50,218.16690227508545,178.50990502453334,49.480421225911115,identical (seed 0)
+experiment_logs_linear_ucb.csv,linear,ucb,Lin $\omega$-UCB,50,9.489471063613891,1.8841142796258068,0.5222498335922955,identical (seeds 0-2)
+experiment_logs_linear_ucb.csv,linear,ucb,LinUCB,50,251.49994369506837,63.788581970424985,17.681292838436086,identical (seeds 0-2)
+experiment_logs_linear_ucb.csv,linear,ucb,LinUCB Tor,50,144.3249077606201,45.779389808313056,12.689399453039869,identical (seeds 0-2)
+experiment_logs_linear_ucb.csv,linear,ucb,Neural $\omega$-UCB,50,23.75726150512695,5.687780375206342,1.5765722846976025,identical (seed 0)
+experiment_logs_linear_ucb.csv,linear,ucb,budget CB,50,67.5931927061081,105.2786651566631,29.181757154245393,identical (seeds 0-2)
+experiment_logs_linear_ucb.csv,linear,ucb,c-LinUCB Tor,50,19.833745679855348,10.47976697442486,2.9048432028052935,identical (seeds 0-2)
+experiment_logs_linear_ucb.csv,linear,ucb,c-LinUCB Xia,50,5.105130519866943,2.0953508187455543,0.5808016149767081,identical (seeds 0-2)
+experiment_logs_linear_ucb.csv,linear,ucb,i-GP UCB,50,182.41007592201234,169.15389851649763,46.88706853242137,identical (seed 0)
+experiment_logs_linear_ucb.csv,linear,ucb,m-LinUCB Xia,50,9.191367254257202,3.73103663407934,1.0341905914866696,identical (seeds 0-2)
+experiment_logs_non_linear_greedy.csv,non_linear,greedy,GP First,50,49.34462432861328,14.313571785644237,3.967519679670756,identical (seed 0)
+experiment_logs_non_linear_greedy.csv,non_linear,greedy,Linear $\epsilon$-First,50,68.91553176879883,21.884316140148975,6.066022950977184,identical (seeds 0-2)
+experiment_logs_non_linear_greedy.csv,non_linear,greedy,Linear $\epsilon$-Greedy,50,78.193984375,19.527153039243665,5.412650673876144,identical (seeds 0-2)
+experiment_logs_non_linear_greedy.csv,non_linear,greedy,Linear b-Greedy,50,53.772647323608396,17.31887375390228,4.800546884968024,identical (seeds 0-2)
+experiment_logs_non_linear_greedy.csv,non_linear,greedy,Neural b-Greedy,50,39.1114005279541,9.324557809842354,2.5846355590909598,identical (seed 0)
+experiment_logs_non_linear_thompson.csv,non_linear,thompson,$\beta$-TS,50,51.54787349700928,18.819432921270614,5.216480665592597,identical (seeds 0-2)
+experiment_logs_non_linear_thompson.csv,non_linear,thompson,Contextual TS,50,59.12313613891602,15.509625399236299,4.299048827037535,identical (seeds 0-2)
+experiment_logs_non_linear_thompson.csv,non_linear,thompson,Contextual c-TS,50,53.796277084350585,17.355234118049026,4.8106254637094175,identical (seeds 0-2)
+experiment_logs_non_linear_thompson.csv,non_linear,thompson,GP $\beta$-TS,50,25.58580066680908,4.171026380163521,1.1561495268652686,identical (seed 0)
+experiment_logs_non_linear_thompson.csv,non_linear,thompson,GP TS Chowdhury,50,30.36733097076416,6.267722930200114,1.737324159524824,identical (seed 0)
+experiment_logs_non_linear_thompson.csv,non_linear,thompson,GP TS Srinivas,50,39.58149543762207,8.618295924814714,2.3888697523578775,differs (seed 0)
+experiment_logs_non_linear_ucb.csv,non_linear,ucb,GP $\omega$-UCB,50,16.349895076751707,3.703679884194815,1.0266076872916774,identical (seed 0)
+experiment_logs_non_linear_ucb.csv,non_linear,ucb,GP UCB,50,165.12598529815673,120.9083208118104,33.514076670780604,identical (seed 0)
+experiment_logs_non_linear_ucb.csv,non_linear,ucb,Lin $\omega$-UCB,50,50.14676223754883,15.424084982432369,4.275338233192803,identical (seeds 0-2)
+experiment_logs_non_linear_ucb.csv,non_linear,ucb,LinUCB,50,228.94939361572267,42.84575996925401,11.876238748385449,identical (seeds 0-2)
+experiment_logs_non_linear_ucb.csv,non_linear,ucb,LinUCB Tor,50,153.8969061279297,79.05169533498808,21.91201201557991,identical (seeds 0-2)
+experiment_logs_non_linear_ucb.csv,non_linear,ucb,Neural $\omega$-UCB,50,40.75746726989746,17.721652137627405,4.912191356935401,identical (seed 0)
+experiment_logs_non_linear_ucb.csv,non_linear,ucb,budget CB,50,112.92390102386474,75.37517697903313,20.892933119804102,identical (seeds 0-2)
+experiment_logs_non_linear_ucb.csv,non_linear,ucb,c-LinUCB Tor,50,51.6923176574707,15.00940668565825,4.160395273614135,identical (seeds 0-2)
+experiment_logs_non_linear_ucb.csv,non_linear,ucb,c-LinUCB Xia,50,50.690958976745605,18.431704200045044,5.109007747241156,identical (seeds 0-2)
+experiment_logs_non_linear_ucb.csv,non_linear,ucb,i-GP UCB,50,154.14985679626466,115.73020003133108,32.078774818250075,identical (seed 0)
+experiment_logs_non_linear_ucb.csv,non_linear,ucb,m-LinUCB Xia,50,69.70790523529053,22.56426073224672,6.254493976283332,identical (seeds 0-2)
