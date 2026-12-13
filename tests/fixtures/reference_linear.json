@@ -1,0 +1,91 @@
+{
+  "description": "Linear setting, budget 1000: number of rounds and final cumulative regret per algorithm and seed, recorded with the pre-refactor code. These runs are bit-identical to the thesis logs in experiment/logs.",
+  "setting": "linear",
+  "budget": 1000,
+  "runs": {
+    "LinUCB": {
+      "0": {
+        "rounds": 2142,
+        "final_cumulative_regret": 185.42910729248248
+      },
+      "1": {
+        "rounds": 2140,
+        "final_cumulative_regret": 365.14894980367114
+      },
+      "2": {
+        "rounds": 2055,
+        "final_cumulative_regret": 184.23893608608972
+      }
+    },
+    "c-LinUCB Xia": {
+      "0": {
+        "rounds": 2147,
+        "final_cumulative_regret": 4.1919450276012
+      },
+      "1": {
+        "rounds": 2301,
+        "final_cumulative_regret": 9.083400757372775
+      },
+      "2": {
+        "rounds": 2066,
+        "final_cumulative_regret": 2.837167765296943
+      }
+    },
+    "Lin $\\omega$-UCB": {
+      "0": {
+        "rounds": 2144,
+        "final_cumulative_regret": 9.538400277774596
+      },
+      "1": {
+        "rounds": 2300,
+        "final_cumulative_regret": 11.026127528076321
+      },
+      "2": {
+        "rounds": 2064,
+        "final_cumulative_regret": 6.898932025839246
+      }
+    },
+    "Linear b-Greedy": {
+      "0": {
+        "rounds": 2135,
+        "final_cumulative_regret": 8.417527851465941
+      },
+      "1": {
+        "rounds": 2291,
+        "final_cumulative_regret": 28.532295429097612
+      },
+      "2": {
+        "rounds": 2063,
+        "final_cumulative_regret": 11.008026269288605
+      }
+    },
+    "$\\beta$-TS": {
+      "0": {
+        "rounds": 2112,
+        "final_cumulative_regret": 11.227361123137513
+      },
+      "1": {
+        "rounds": 2310,
+        "final_cumulative_regret": 15.710459059930892
+      },
+      "2": {
+        "rounds": 2061,
+        "final_cumulative_regret": 10.380330855723898
+      }
+    },
+    "Contextual TS": {
+      "0": {
+        "rounds": 2111,
+        "final_cumulative_regret": 26.036508818911326
+      },
+      "1": {
+        "rounds": 2311,
+        "final_cumulative_regret": 21.79424866080248
+      },
+      "2": {
+        "rounds": 2055,
+        "final_cumulative_regret": 22.035524028924407
+      }
+    }
+  }
+}
