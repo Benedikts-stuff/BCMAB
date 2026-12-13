@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the thesis it was written for."
+title: "BCMAB: Budgeted Contextual Multi-Armed Bandits"
+authors:
+  - family-names: Engel
+    given-names: Benedikt
+license: MIT
+repository-code: "https://github.com/Benedikts-stuff/BCMAB"
+preferred-citation:
+  type: thesis
+  thesis-type: "Bachelor's thesis"
+  title: "Leveraging Context Information in Budgeted Multi-Armed Bandits"
+  authors:
+    - family-names: Engel
+      given-names: Benedikt
+  year: 2025
+  institution:
+    name: "Karlsruhe Institute of Technology (KIT), Department of Informatics"
+  url: "https://benedikt-engel.me/BachelorArbeit.pdf"
