@@ -165,3 +165,7 @@ cython_debug/
 # Experiment-Rohdaten (1.4 GB, zu gross fuer GitHub, nur lokal)
 experiment/logs/
 experiment/grid_search_logs.csv
+
+# macOS / IDE
+.DS_Store
+.idea/
