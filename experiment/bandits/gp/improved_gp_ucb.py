@@ -1,49 +1,39 @@
+"""Improved GP-UCB (i-GP UCB) with information-gain based confidence widths."""
 import numpy as np
-from sklearn.gaussian_process.kernels import RBF
-from sklearn.gaussian_process.kernels import ConstantKernel as C
-from experiment.bandits.gp.gpr import BoundedIterGPR
 
-class ImprovedGPUCB:
-    def __init__(self, n_arms, context_dim, delta=0.1):
-        self.n_arms = n_arms
-        self.n_features = context_dim
+from experiment.bandits.base import RATIO_EPS
+from experiment.bandits.gp.base import GPBandit, information_gain
 
-        self.kernels = [C(1.0, (1e-3, 1e3)) * RBF(length_scale=0.2, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
-        self.gps = [BoundedIterGPR(kernel=kernel, alpha=1e-6, normalize_y=True, n_restarts_optimizer=10) for kernel in self.kernels]
 
-        self.kernels_c = [C(1.0, (1e-3, 1e3)) * RBF(length_scale=0.2, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
-        self.gps_c = [BoundedIterGPR(kernel=kernel, alpha=1e-6, normalize_y=True, n_restarts_optimizer=10) for kernel in self.kernels_c]
+class ImprovedGPUCB(GPBandit):
+    """Index ``(mu_r + beta_r sqrt(K_r)) / (mu_c - beta_c sqrt(K_c))``.
 
-        self.arm_contexts = [[] for _ in range(n_arms)]
-        self.arm_rewards = [[] for _ in range(n_arms)]
-        self.arm_costs = [[] for _ in range(n_arms)]
+    ``beta = B + R sqrt(2 (gain + 1 + log(2 / delta)))``, where ``B`` and ``B_c`` are running
+    maxima of the posterior-mean norms and ``gain`` is the information gain of the posterior
+    covariance. Each arm is played once first.
+    """
 
+    def __init__(self, n_arms: int, context_dim: int, delta: float = 0.1):
+        super().__init__(n_arms, context_dim)
         self.B = 1
         self.B_c = 1
         self.R = 1
         self.delta = delta
-        self.gamma = 1e-8
-        self.arm_counts = np.ones(n_arms)
 
-    def compute_beta_t(self, gain, B):
+    def compute_beta_t(self, gain: float, B: float) -> float:
         return B + self.R * np.sqrt(2 * (gain + 1 + np.log(2 / self.delta)))
 
-    def select_arm(self, context, round):
-        if round < self.n_arms:
-            return round
+    def select_arm(self, context: np.ndarray, t: int) -> int:
+        if t < self.n_arms:
+            return t
 
         rewards, costs = [], []
         for arm in range(self.n_arms):
             mu, K_t = self.gps[arm].predict(context.reshape(1, -1), return_cov=True)
             mu_c, K_t_c = self.gps_c[arm].predict(context.reshape(1, -1), return_cov=True)
 
-            sigma_n = self.gps[arm].alpha
-            sign, logdet = np.linalg.slogdet(np.identity(K_t.shape[0]) + K_t / sigma_n)
-            gain = max(0.5 * logdet, 1e-3)
-
-            sigma_n_c = self.gps_c[arm].alpha
-            sign_c, logdet_c = np.linalg.slogdet(np.identity(K_t_c.shape[0]) + K_t_c / sigma_n_c)
-            gain_c = max(0.5 * logdet_c, 1e-3)
+            gain = information_gain(K_t, self.gps[arm].alpha)
+            gain_c = information_gain(K_t_c, self.gps_c[arm].alpha)
 
             self.B = max(self.B, np.sqrt(np.sum(mu ** 2)))
             self.B_c = max(self.B_c, np.sqrt(np.sum(mu_c ** 2)))
@@ -52,16 +42,6 @@ class ImprovedGPUCB:
             beta_t_c = self.compute_beta_t(gain_c, self.B_c)
 
             rewards.append(mu + beta_t * np.sqrt(K_t))
-            costs.append(mu_c - beta_t_c * np.sqrt(K_t_c) + self.gamma)
+            costs.append(mu_c - beta_t_c * np.sqrt(K_t_c) + RATIO_EPS)
 
         return np.argmax(np.array(rewards) / np.array(costs))
-
-    def update(self, reward, cost, chosen_arm, context):
-        self.arm_contexts[chosen_arm].append(context)
-        self.arm_rewards[chosen_arm].append(reward)
-        self.arm_costs[chosen_arm].append(cost)
-        self.arm_counts[chosen_arm] += 1
-
-        if sum(len(v) for v in self.arm_contexts) < 500:
-            self.gps[chosen_arm].fit(np.array(self.arm_contexts[chosen_arm]), np.array(self.arm_rewards[chosen_arm]))
-            self.gps_c[chosen_arm].fit(np.array(self.arm_contexts[chosen_arm]), np.array(self.arm_costs[chosen_arm]))

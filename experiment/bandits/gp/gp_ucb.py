@@ -1,77 +1,42 @@
+"""GP-UCB for budgets: GP upper reward bound over GP lower cost bound."""
 import numpy as np
-from sklearn.gaussian_process.kernels import RBF
-from experiment.bandits.gp.gpr import BoundedIterGPR
-from sklearn.gaussian_process.kernels import ConstantKernel as C
 
-class GPUCB:
-    def __init__(self, n_arms, context_dim, gamma):
-        self.n_arms = n_arms
+from experiment.bandits.gp.base import GPBandit
+
+
+class GPUCB(GPBandit):
+    """Index ``(mu_r + sqrt(beta_t) sigma_r) / (mu_c - sqrt(beta_t) sigma_c + gamma)``.
+
+    ``beta_t = 2 log(d t^2 pi^2 / (6 * 0.1))`` with ``d = 2000``. Each arm is played once first.
+    """
+
+    def __init__(self, n_arms: int, context_dim: int, gamma: float):
+        super().__init__(n_arms, context_dim)
         self.gamma = gamma
-        self.delta = 1e-8
-        self.beta_t = 1
-        self.context_dim = context_dim
+        self.d = 2000  # mean cost * budget: uniform cost (mean 0.5) and budget 1000
 
-        self.kernels = [C(1.0, (1e-3, 1e3)) *RBF(length_scale=0.2, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
-        self.gps = [
-            BoundedIterGPR(kernel=kernel, alpha=1e-6, normalize_y=True, n_restarts_optimizer=10)
-            for kernel in self.kernels
-        ]
-
-        self.kernels_c = [C(1.0, (1e-3, 1e3)) * RBF(length_scale=0.2, length_scale_bounds=(1e-5, 2)) for _ in range(n_arms)]
-        self.gps_c = [
-            BoundedIterGPR(kernel=kernel, alpha=1e-6, normalize_y=True, n_restarts_optimizer=10)
-            for kernel in self.kernels_c
-        ]
-
-        self.arm_contexts = [[] for _ in range(n_arms)]
-        self.arm_rewards = [[] for _ in range(n_arms)]
-        self.arm_cost = [[] for _ in range(n_arms)]
-
-        self.d = 2000 # set to mean * budget (uniform cost => mean = 0.5 budget = 1000 => 2000
-
-
-    def calculate_upper_confidence_bound(self, context, round):
+    def calculate_upper_confidence_bound(self, context: np.ndarray, t: int) -> np.ndarray:
         ucb_values = []
-        for arm_id in range(self.n_arms):
-            mu, sigma = self.gps[arm_id].predict(context.reshape(1, -1), return_std=True)
-            beta = 2 * np.log(self.d * round**2 * np.pi**2 / (6 * 0.1))
+        for arm in range(self.n_arms):
+            mu, sigma = self.gps[arm].predict(context.reshape(1, -1), return_std=True)
+            beta = 2 * np.log(self.d * t**2 * np.pi**2 / (6 * 0.1))
             ucb = mu + np.sqrt(beta) * sigma
             ucb_values.append(ucb[0])
-
         return np.array(ucb_values)
 
-    def calculate_lower_confidence_bound(self, context, round):
+    def calculate_lower_confidence_bound(self, context: np.ndarray, t: int) -> np.ndarray:
         lcb_values = []
-        for arm_id in range(self.n_arms):
-            mu, sigma = self.gps_c[arm_id].predict(context.reshape(1, -1), return_std=True)
-            beta = 2 * np.log(self.d * round**2 * np.pi**2 * 1/(6*0.1))
+        for arm in range(self.n_arms):
+            mu, sigma = self.gps_c[arm].predict(context.reshape(1, -1), return_std=True)
+            beta = 2 * np.log(self.d * t**2 * np.pi**2 * 1 / (6 * 0.1))
             lcb = mu - np.sqrt(beta) * sigma
             lcb_values.append(lcb[0] + self.gamma)
-
         return np.array(lcb_values)
 
+    def select_arm(self, context: np.ndarray, t: int) -> int:
+        if t < self.n_arms:
+            return t
 
-    def select_arm(self, context, round):
-        if round < self.n_arms:
-            return round
-
-        upper =self.calculate_upper_confidence_bound(context, round)
-        lower =self.calculate_lower_confidence_bound(context, round)
-        arm = np.argmax(upper/lower)
-        return arm
-
-    def update(self, reward, cost, chosen_arm, context):
-        self.arm_contexts[chosen_arm].append(context)
-        self.arm_rewards[chosen_arm].append(reward)
-        self.arm_cost[chosen_arm].append(cost)
-
-        if sum(len(v) for v in self.arm_contexts) < 500:
-            self.gps[chosen_arm].fit(
-                np.array(self.arm_contexts[chosen_arm]),
-                np.array(self.arm_rewards[chosen_arm])
-            )
-
-            self.gps_c[chosen_arm].fit(
-                np.array(self.arm_contexts[chosen_arm]),
-                np.array(self.arm_cost[chosen_arm])
-            )
+        upper = self.calculate_upper_confidence_bound(context, t)
+        lower = self.calculate_lower_confidence_bound(context, t)
+        return np.argmax(upper / lower)
