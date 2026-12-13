@@ -1,7 +1,5 @@
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression
 from scipy.stats import gaussian_kde
 import os
 from pathlib import Path
@@ -56,22 +54,6 @@ class PreProcessData:
         )
 
         return stats
-
-    def train_models(self, data: pd.DataFrame) -> dict:
-        models = {}
-        for campaign_id, group in data.groupby(CAMPAIGN_ID):
-            X = group[[AGE, GENDER_M, GENDER_F, INTEREST1]]
-            y_reward = group[CTR]
-            y_cost = group[SPENT]
-
-            Xr_train, _, yr_train, _ = train_test_split(X, y_reward, test_size=0.2, random_state=42)
-            Xc_train, _, yc_train, _ = train_test_split(X, y_cost, test_size=0.2, random_state=42)
-
-            model_reward = LinearRegression().fit(Xr_train, yr_train)
-            model_cost = LinearRegression().fit(Xc_train, yc_train)
-
-            models[campaign_id] = (model_reward, model_cost)
-        return models
 
     def get_kde(self):
         df = self.df

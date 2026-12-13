@@ -29,24 +29,6 @@ class Linear:
         self.weights = normalize_weights(self.weights)
 
 
-class Linear2:
-    def __init__(self, n_arms, n_features, a, b):
-        self.n_arms = n_arms
-        self.a = a
-        self.b = b
-        self.n_features = n_features
-        self.weights = np.array([[0.01, 0.0887, 0.0232454, 0.056677, 0.0234],[0.3, 0.2, 0.1, 0.2, 0.2],[0.05466, 0.0999, 0.0234, 0.05677, 0.0678]])  #np.array([np.random.beta(self.a, self.b, self.n_features) for _ in range(self.n_arms)])
-        #self.weights = normalize_weights(self.weights)
-
-    def __call__(self, context, round):
-        value = np.clip(np.dot(self.weights, context), 1e-8, 1)
-        return value
-
-    def reinitialize_weights(self, seed):
-        np.random.seed(seed)
-        self.weights =np.array([[0.01, 0.0887, 0.0232454, 0.056677, 0.0234],[0.3, 0.2, 0.1, 0.2, 0.2],[0.05466, 0.0999, 0.0234, 0.05677, 0.0678]])# np.array([np.random.beta(self.a, self.b, self.n_features) for _ in range(self.n_arms)])
-        #self.weights = normalize_weights(self.weights)
-
 class NonLinear:
     def __init__(self, n_arms, n_features, a, b):
         self.n_arms = n_arms
@@ -87,23 +69,6 @@ class AdversarialLinear:
         np.random.seed(seed)
         self.weights = np.random.beta(self.a, self.b, (self.n_arms, self.n_features))
         self.weights = normalize_weights(self.weights)
-
-
-
-class FixedValue:
-    def __init__(self, n_arms, n_features, a, b):
-        self.n_arms = n_arms
-        self.a = a
-        self.b = b
-        self.n_features = n_features
-        self.probabilities = np.random.beta(self.a, self.b,self.n_arms)
-
-    def __call__(self, context, round):
-        return self.probabilities
-
-    def reinitialize_weights(self, seed):
-        np.random.seed(seed )
-        self.probabilities = np.random.beta(self.a, self.b,self.n_arms)
 
 
 

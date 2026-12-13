@@ -1,6 +1,5 @@
 import numpy as np
 from sklearn.gaussian_process.kernels import RBF
-from torch.nn.utils.prune import identity
 
 from experiment.bandits.non_linear.models.gpr import MyGPR
 from sklearn.gaussian_process.kernels import ConstantKernel as C

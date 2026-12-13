@@ -34,7 +34,6 @@ class GPUCB:
         ucb_values = []
         for arm_id in range(self.n_arms):
             mu, sigma = self.gps[arm_id].predict(context.reshape(1, -1), return_std=True)
-            print(f'guess round {round} ', mu)
             beta = 2 * np.log(self.d * round**2 * np.pi**2 / (6 * 0.1))
             ucb = mu + np.sqrt(beta) * sigma
             ucb_values.append(ucb[0])
