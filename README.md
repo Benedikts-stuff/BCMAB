@@ -11,7 +11,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12">
-  <img src="https://img.shields.io/badge/PyTorch-2.5-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch 2.5">
+  <img src="https://img.shields.io/badge/PyTorch-2.15-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch 2.15">
   <img src="https://img.shields.io/badge/scikit--learn-1.5-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn 1.5">
   <img src="https://img.shields.io/badge/NumPy-2.1-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy 2.1">
   <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License MIT">

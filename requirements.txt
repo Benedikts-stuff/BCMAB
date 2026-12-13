@@ -1,4 +1,6 @@
-# Exact versions used for the reproduction checks (Python 3.12).
+# Pinned versions (Python 3.12). The thesis runs and the reproduction checks used torch==2.5.1,
+# which has known security vulnerabilities; with torch 2.15.0 individual runs of the neural bandits
+# differ from the thesis runs (see "PyTorch version" in README.md).
 matplotlib==3.9.2
 multiprocess==0.70.17
 numpy==2.1.2
@@ -6,4 +8,4 @@ pandas==2.2.3
 scikit-learn==1.5.2
 scipy==1.14.1
 seaborn==0.13.2
-torch==2.5.1
+torch==2.15.0
