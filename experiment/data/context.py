@@ -1,20 +1,28 @@
+"""Context generators: synthetic uniform contexts and samples from the Facebook data KDE."""
 import numpy as np
-from experiment.data.process_data import FACEBOOK_DATA_PATH, PreProcessData
+
+from experiment.data.process_data import load_facebook_data
 
 
 class SyntheticContext:
-    def __init__(self, num_features):
+    """Contexts drawn uniformly from ``[0, 1]^num_features``."""
+
+    def __init__(self, num_features: int):
         self.num_features = num_features
 
-    def sample(self):
-        sample = np.random.rand(self.num_features)
-        return sample
+    def sample(self) -> np.ndarray:
+        return np.random.rand(self.num_features)
 
 
 class FacebookData:
-    def __init__(self, num_features):
-        pre_processor =  PreProcessData(FACEBOOK_DATA_PATH)
-        self.kde = pre_processor.get_kde()
+    """Contexts sampled from the impression-weighted KDE of the Facebook data, clipped at 0.
 
-    def sample(self):
-        return np.clip(np.array(self.kde.resample(1).T[0], dtype=np.float64),0, None)
+    The five features are ``gender_M, age, interest1, interest2, interest3``; ``num_features`` is
+    accepted for interface compatibility with :class:`SyntheticContext`.
+    """
+
+    def __init__(self, num_features: int):
+        self.kde = load_facebook_data().get_kde()
+
+    def sample(self) -> np.ndarray:
+        return np.clip(np.array(self.kde.resample(1).T[0], dtype=np.float64), 0, None)
