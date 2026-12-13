@@ -8,7 +8,8 @@ from experiment.config import N_FEATURES, SETTINGS
 from experiment.runner import Runner
 
 #: Exact float reproduction depends on the BLAS/LAPACK build and library versions. The reference
-#: values were recorded on macOS arm64 (Accelerate) with the versions in requirements.txt.
+#: values were recorded on macOS arm64 (Accelerate) with the versions in requirements.txt and
+#: torch 2.5.1; the short neural reference runs also match with torch 2.15.0.
 REFERENCE_PLATFORM = platform.system() == "Darwin" and platform.machine() == "arm64" and np.__version__ == "2.1.2"
 
 
