@@ -1,47 +1,39 @@
+"""beta-TS: Thompson sampling from Beta distributions around linear estimates."""
 import numpy as np
+
+from experiment.bandits.base import RATIO_EPS
+from experiment.bandits.linear.base import RidgeArmModels
 
 
 class BetaThompsonSampling:
-    def __init__(self, n_arms, context_dim, s):
-        self.n_features = context_dim
+    """Samples reward and cost from ``Beta(k * mu, k * (1 - mu))`` with ``k = n_a * s / ||x||^2_{A^-1}``.
+
+    The point estimates ``mu`` are clipped to ``[eps, 1 - eps]``. Each arm is played once first.
+    """
+
+    def __init__(self, n_arms: int, context_dim: int, s: float):
         self.n_arms = n_arms
-
+        self.context_dim = context_dim
         self.s = s
+        self.arm_counts = np.ones(n_arms)
+        self.model = RidgeArmModels(n_arms, context_dim)
 
-        self.arm_counts = np.ones(self.n_arms)
-        self.gamma = 1e-8
+    def select_arm(self, context: np.ndarray, t: int) -> int:
+        if t < self.n_arms:
+            return t
 
-        self.B = np.array([np.identity(self.n_features) for _ in range(self.n_arms)])
-        self.f = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.f_c = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.mu_hat = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.mu_hat_c = [np.zeros(self.n_features) for _ in range(self.n_arms)]
+        uncertainty = self.model.uncertainties(context)
+        k = [self.arm_counts[arm] * self.s * 1 / uncertainty[arm] for arm in range(self.n_arms)]
 
+        rewards = np.clip(self.model.expected_rewards(context), RATIO_EPS, 1 - RATIO_EPS)
+        sampled_reward = np.array([np.random.beta(k[arm] * rewards[arm], k[arm] * (1 - rewards[arm]), 1)
+                                   for arm in range(self.n_arms)])
+        costs = np.clip(self.model.expected_costs(context), RATIO_EPS, 1 - RATIO_EPS)
+        sampled_cost = np.array([np.random.beta(k[arm] * costs[arm], k[arm] * (1 - costs[arm]), 1)
+                                 for arm in range(self.n_arms)])
 
-    def select_arm(self, context, round):
-        if round < self.n_arms:
-            return round
+        return np.argmax(sampled_reward / (sampled_cost + RATIO_EPS))
 
-
-        B_inv = np.array([np.linalg.inv(self.B[a]) for a in range(self.n_arms)])
-        uncertainty = np.array([context.dot(B_inv[i]).dot(context)for i in range(self.n_arms)])
-
-        rewards = np.clip(np.array([np.dot(self.mu_hat[arm], context) for arm in range(self.n_arms)]), self.gamma,1 - self.gamma)
-        sampled_reward = np.array([np.random.beta(self.arm_counts[arm] * self.s *1/uncertainty[arm] * (rewards[arm]), self.arm_counts[arm] * self.s* 1/uncertainty[arm] * (1 - rewards[arm]), 1) for arm in range(self.n_arms)])
-        cost = np.clip(np.array([np.dot(self.mu_hat_c[arm], context) for arm in range(self.n_arms)]), self.gamma,1 - self.gamma)
-        sampled_cost = np.array([np.random.beta(self.arm_counts[arm] * self.s * 1/uncertainty[arm] * cost[arm], self.arm_counts[arm] * self.s * 1/uncertainty[arm] *  (1 - cost[arm]), 1) for arm in range(self.n_arms)])
-
-        return np.argmax(sampled_reward /(sampled_cost + self.gamma))
-
-
-    def update(self, reward, cost, chosen_arm, context):
-        self.B[chosen_arm] += np.outer(context, context)
-        self.f[chosen_arm] += reward * context
-        self.f_c[chosen_arm] += cost * context
-        self.mu_hat[chosen_arm] = np.linalg.inv(self.B[chosen_arm]).dot(self.f[chosen_arm])
-        self.mu_hat_c[chosen_arm] = np.linalg.inv(self.B[chosen_arm]).dot(self.f_c[chosen_arm])
-        self.arm_counts[chosen_arm] +=1
-
-
-
-
+    def update(self, reward: float, cost: float, arm: int, context: np.ndarray) -> None:
+        self.model.update(arm, context, reward, cost)
+        self.arm_counts[arm] += 1

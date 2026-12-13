@@ -1,51 +1,25 @@
+"""Thompson sampling that forgets its models every 300 rounds (for adversarial settings)."""
 import numpy as np
 
-
-class AdversarialThompsonSampling:
-    def __init__(self, n_arms, context_dim, v):
-        self.n_features = context_dim
-        self.variance = v
-        self.n_arms = n_arms
-
-        self.gamma = 1e-8
-
-        self.B = np.array([np.identity(self.n_features) for _ in range(self.n_arms)])
-        self.f = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.f_c = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.mu_hat = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.mu_hat_c = [np.zeros(self.n_features) for _ in range(self.n_arms)]
+from experiment.bandits.base import RATIO_EPS
+from experiment.bandits.linear.base import RidgeArmModels
+from experiment.bandits.linear.thompson_sampling import ThompsonSampling
 
 
-    def sample_mu(self, mean):
-        return np.array([
-            np.random.multivariate_normal(mean[arm], self.variance**2 * np.linalg.inv(self.B[arm]))
-            for arm in range(self.n_arms)
-        ])
+class AdversarialThompsonSampling(ThompsonSampling):
+    """Contextual TS with clipped samples and a full model reset every 300 rounds."""
 
-    def select_arm(self, context, round):
-        theta_hat_r = self.sample_mu(self.mu_hat)
-        theta_hat_c = self.sample_mu(self.mu_hat_c)
+    def select_arm(self, context: np.ndarray, t: int) -> int:
+        theta_r = self.sample_theta(self.model.theta_reward)
+        theta_c = self.sample_theta(self.model.theta_cost)
 
-        rewards = np.clip(np.array([np.dot(theta_hat_r[arm], context) for arm in range(self.n_arms)]), 0, 1)
-        cost = np.clip(np.array([np.dot(theta_hat_c[arm], context) for arm in range(self.n_arms)]), self.gamma, 1)
+        rewards = np.clip(np.array([np.dot(theta_r[arm], context) for arm in range(self.n_arms)]), 0, 1)
+        costs = np.clip(np.array([np.dot(theta_c[arm], context) for arm in range(self.n_arms)]), RATIO_EPS, 1)
 
-        if round % 300 == 0: self.reset()
+        if t % 300 == 0:
+            self.reset()
 
-        return np.argmax(rewards /cost)
+        return np.argmax(rewards / costs)
 
-
-    def update(self, reward, cost, chosen_arm, context):
-        self.B[chosen_arm] += np.outer(context, context)
-        self.f[chosen_arm] += reward * context
-        self.f_c[chosen_arm] += cost * context
-        self.mu_hat[chosen_arm] = np.linalg.inv(self.B[chosen_arm]).dot(self.f[chosen_arm])
-        self.mu_hat_c[chosen_arm] = np.linalg.inv(self.B[chosen_arm]).dot(self.f_c[chosen_arm])
-
-    def reset(self):
-        self.B = np.array([np.identity(self.n_features) for _ in range(self.n_arms)])
-        self.f = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.f_c = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.mu_hat = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.mu_hat_c = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-
-
+    def reset(self) -> None:
+        self.model = RidgeArmModels(self.n_arms, self.context_dim)

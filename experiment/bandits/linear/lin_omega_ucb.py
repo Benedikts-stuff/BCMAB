@@ -1,80 +1,50 @@
+"""Lin omega-UCB: Wilson-score style bounds on linear reward and cost estimates."""
 import numpy as np
 
+from experiment.bandits.base import RATIO_EPS
+from experiment.bandits.linear.base import RidgeArmModels
+
+
 class LinOmegaUCB:
-    def __init__(self, n_arms, context_dim, p):
+    """Ratio of an upper reward bound and a lower cost bound from the omega-UCB quadratic.
+
+    For an arm with ``n`` pulls and estimate ``mu`` the bounds are the roots of
+    ``(n + z^2 eta) w^2 - (2 n mu + z^2 eta) w + n mu^2 = 0`` with ``z = sqrt(2 p log(t + 2))``
+    and ``eta = ||x||^2_{A^-1} / (mu (1 - mu))``. Each arm is played once first.
+    """
+
+    def __init__(self, n_arms: int, context_dim: int, p: float):
         self.n_arms = n_arms
         self.context_dim = context_dim
-        self.arm_counts = np.zeros(self.n_arms)
-        self.z = 1
         self.p = p
-        self.gamma =1e-8
-        self.A = np.array([np.identity(self.context_dim) for _ in range(self.n_arms)])
-        self.b = np.zeros((self.n_arms,self.context_dim))
-        self.theta_hat = np.zeros((self.n_arms, self.context_dim))
-        self.b_c = np.zeros((self.n_arms,self.context_dim))
-        self.theta_hat_c = np.zeros((self.n_arms,self.context_dim))
+        self.arm_counts = np.zeros(n_arms)
+        self.model = RidgeArmModels(n_arms, context_dim)
 
+    def _bound(self, b: np.ndarray, arm: int, context: np.ndarray, t: int, upper: bool) -> float:
+        A_inv = np.linalg.inv(self.model.A[arm])
+        theta_hat = A_inv.dot(b[arm])
+        mu = theta_hat.dot(context)
 
-    def calculate_upper_confidence_bound(self, context, round):
-        upper = []
-        for i in range(self.n_arms):
-            A_inv = np.linalg.inv(self.A[i])
-            theta_hat = A_inv.dot(self.b[i])
-            mu_r = theta_hat.dot(context)
+        eta = np.dot(context, A_inv).dot(context) / (mu * (1 - mu))
+        arm_count = self.arm_counts[arm]
+        z = np.sqrt(2 * self.p * np.log(t + 2))
 
-            eta = np.dot(context, A_inv).dot(context)/(mu_r*(1-mu_r))
-            arm_count = self.arm_counts[i]
-            z = np.sqrt(2 * self.p * np.log(round + 2))
+        A = arm_count + z**2 * eta
+        B = 2 * arm_count * mu + z**2 * eta
+        C = arm_count * mu**2
+        x = np.sqrt((B**2 / (4 * A**2)) - (C / A))
+        if upper:
+            return (B / (2 * A)) + x
+        return (B / (2 * A)) - x + RATIO_EPS
 
-            A = arm_count + z**2 * eta
-            B = 2 * arm_count * mu_r + z**2 * eta
-            C = arm_count * mu_r**2
-            x = np.sqrt((B**2 / (4 * A**2)) - (C / A))
-            omega_r = (B / (2 * A)) + x
-            upper.append(omega_r)
+    def select_arm(self, context: np.ndarray, t: int) -> int:
+        if t < self.n_arms:
+            return t
 
+        upper = np.array([self._bound(self.model.b_reward, arm, context, t, True) for arm in range(self.n_arms)])
+        lower = np.array([self._bound(self.model.b_cost, arm, context, t, False) for arm in range(self.n_arms)])
+        return np.argmax(upper / lower)
 
-        return upper
-
-    def calculate_lower_confidence_bound(self, context, round):
-
-        lower = []
-        for i in range(self.n_arms):
-            A_inv = np.linalg.inv(self.A[i])
-            theta_hat_c = A_inv.dot(self.b_c[i])
-            mu_r = theta_hat_c.dot(context)
-
-            eta = np.dot(context, A_inv).dot(context)/(mu_r*(1-mu_r))
-            #eta =1
-
-            arm_count = self.arm_counts[i]
-            z = np.sqrt(2 * self.p * np.log(round + 2))
-
-            A = arm_count + z**2 * eta
-            B = 2 * arm_count * mu_r + z**2 * eta
-            C = arm_count * mu_r**2
-            x = np.sqrt((B**2 / (4 * A**2)) - (C / A))
-            omega_c = (B / (2 * A)) - x
-            lower.append(omega_c + self.gamma)
-
-        return lower
-
-    def select_arm(self, context, round):
-        if round < self.n_arms:
-            return round # play each arm once
-
-        upper = np.array(self.calculate_upper_confidence_bound(context, round))
-        lower = np.array(self.calculate_lower_confidence_bound(context, round))
-        ratio = upper / lower
-        return np.argmax(ratio)
-
-    def update(self,actual_reward, actual_cost, chosen_arm, context):
-        self.A[chosen_arm] += np.outer(context, context)
-        self.b[chosen_arm] += actual_reward * context
-        self.theta_hat[chosen_arm] = np.linalg.inv(self.A[chosen_arm]).dot(self.b[chosen_arm])
-        self.b_c[chosen_arm] += actual_cost * context
-        self.theta_hat_c[chosen_arm] = np.linalg.inv(self.A[chosen_arm]).dot(self.b_c[chosen_arm])
-        self.arm_counts[chosen_arm] += 1
-
-
-
+    def update(self, reward: float, cost: float, arm: int, context: np.ndarray) -> None:
+        self.model.update(arm, context, reward, cost)
+        self.arm_counts[arm] += 1

@@ -1,42 +1,32 @@
+"""Contextual Thompson sampling with Gaussian posteriors for reward and cost."""
 import numpy as np
+
+from experiment.bandits.base import RATIO_EPS
+from experiment.bandits.linear.base import RidgeArmModels
 
 
 class ThompsonSampling:
-    def __init__(self, n_arms, context_dim, v):
-        self.n_features = context_dim
-        self.variance = v
+    """Samples ``theta ~ N(theta_hat, v^2 inv(A))`` for reward and cost and plays the best sampled ratio."""
+
+    def __init__(self, n_arms: int, context_dim: int, v: float):
         self.n_arms = n_arms
+        self.context_dim = context_dim
+        self.variance = v
+        self.model = RidgeArmModels(n_arms, context_dim)
 
-        self.gamma = 1e-8
-
-        self.B = np.array([np.identity(self.n_features) for _ in range(self.n_arms)])
-        self.f = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.f_c = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.mu_hat = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.mu_hat_c = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-
-
-    def sample_mu(self, mean):
+    def sample_theta(self, mean: np.ndarray) -> np.ndarray:
         return np.array([
-            np.random.multivariate_normal(mean[arm], self.variance**2 * np.linalg.inv(self.B[arm]))
+            np.random.multivariate_normal(mean[arm], self.variance**2 * np.linalg.inv(self.model.A[arm]))
             for arm in range(self.n_arms)
         ])
 
-    def select_arm(self, context, round):
-        theta_hat_r = self.sample_mu(self.mu_hat)
-        theta_hat_c = self.sample_mu(self.mu_hat_c)
+    def select_arm(self, context: np.ndarray, t: int) -> int:
+        theta_r = self.sample_theta(self.model.theta_reward)
+        theta_c = self.sample_theta(self.model.theta_cost)
 
-        rewards = np.array([np.dot(theta_hat_r[arm], context) for arm in range(self.n_arms)])
-        cost = np.array([np.dot(theta_hat_c[arm], context) for arm in range(self.n_arms)])
+        rewards = np.array([np.dot(theta_r[arm], context) for arm in range(self.n_arms)])
+        costs = np.array([np.dot(theta_c[arm], context) for arm in range(self.n_arms)])
+        return np.argmax(rewards / (costs + RATIO_EPS))
 
-        return np.argmax(rewards /(cost+ self.gamma))
-
-
-    def update(self, reward, cost, chosen_arm, context):
-        self.B[chosen_arm] += np.outer(context, context)
-        self.f[chosen_arm] += reward * context
-        self.f_c[chosen_arm] += cost * context
-        self.mu_hat[chosen_arm] = np.linalg.inv(self.B[chosen_arm]).dot(self.f[chosen_arm])
-        self.mu_hat_c[chosen_arm] = np.linalg.inv(self.B[chosen_arm]).dot(self.f_c[chosen_arm])
-
-
+    def update(self, reward: float, cost: float, arm: int, context: np.ndarray) -> None:
+        self.model.update(arm, context, reward, cost)

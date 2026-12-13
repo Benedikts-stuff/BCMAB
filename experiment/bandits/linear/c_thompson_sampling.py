@@ -1,42 +1,16 @@
+"""Contextual c-TS: Thompson sampling on the reward, point estimate for the cost."""
 import numpy as np
 
-
-class CThompsonSampling:
-    def __init__(self, n_arms, context_dim, v):
-        self.n_features = context_dim
-        self.variance = v
-        self.n_arms = n_arms
-
-        self.gamma = 1e-8
-
-        self.B = np.array([np.identity(self.n_features) for _ in range(self.n_arms)])
-        self.f = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.f_c = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.mu_hat = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.mu_hat_c = [np.zeros(self.n_features) for _ in range(self.n_arms)]
+from experiment.bandits.base import RATIO_EPS
+from experiment.bandits.linear.thompson_sampling import ThompsonSampling
 
 
-    def sample_mu(self, mean):
-        return np.array([
-            np.random.multivariate_normal(mean[arm], self.variance**2 * np.linalg.inv(self.B[arm]))
-            for arm in range(self.n_arms)
-        ])
+class CThompsonSampling(ThompsonSampling):
+    """Samples only the reward parameters; the cost uses the ridge estimate."""
 
-    def select_arm(self, context, round):
-        theta_hat_r = self.sample_mu(self.mu_hat)
+    def select_arm(self, context: np.ndarray, t: int) -> int:
+        theta_r = self.sample_theta(self.model.theta_reward)
 
-        rewards = np.array([np.dot(theta_hat_r[arm], context) for arm in range(self.n_arms)])
-        cost = np.array([np.dot(self.mu_hat_c[arm], context) for arm in range(self.n_arms)])
-
-        return np.argmax(rewards /(cost + self.gamma))
-
-
-    def update(self, reward, cost, chosen_arm, context):
-        self.B[chosen_arm] += np.outer(context, context)
-        self.f[chosen_arm] += reward * context
-        self.f_c[chosen_arm] += cost * context
-        self.mu_hat[chosen_arm] = np.linalg.inv(self.B[chosen_arm]).dot(self.f[chosen_arm])
-        self.mu_hat_c[chosen_arm] = np.linalg.inv(self.B[chosen_arm]).dot(self.f_c[chosen_arm])
-
-
-
+        rewards = np.array([np.dot(theta_r[arm], context) for arm in range(self.n_arms)])
+        costs = self.model.expected_costs(context)
+        return np.argmax(rewards / (costs + RATIO_EPS))

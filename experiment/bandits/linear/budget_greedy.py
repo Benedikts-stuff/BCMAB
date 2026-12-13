@@ -1,35 +1,32 @@
+"""Linear b-greedy: epsilon-greedy with an exploration rate that decays over rounds."""
 import numpy as np
 
+from experiment.bandits.base import RATIO_EPS
+from experiment.bandits.linear.base import RidgeArmModels
+
+
 class LinBudgetGreedy:
-    def __init__(self, context_dim, n_arms, epsilon):
-        self.n_features = context_dim
-        self.alpha = epsilon
+    """Explores with probability ``min(1, epsilon * K / (t + 1))``, otherwise plays the best ratio.
+
+    Each arm is played once first.
+    """
+
+    def __init__(self, context_dim: int, n_arms: int, epsilon: float):
+        self.context_dim = context_dim
         self.n_arms = n_arms
-        self.B = np.array([np.identity(self.n_features) for _ in range(self.n_arms)])
-        self.f = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.f_c = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.theta_hat = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.theta_hat_c = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.gamma = 1e-8
+        self.alpha = epsilon
+        self.model = RidgeArmModels(n_arms, context_dim)
 
+    def select_arm(self, context: np.ndarray, t: int) -> int:
+        if t < self.n_arms:
+            return t
 
-    def select_arm(self, context, i):
-        if i < self.n_arms:
-            return i
-
-        epsilon = min(1, self.alpha * (self.n_arms / (i + 1)))
+        epsilon = min(1, self.alpha * (self.n_arms / (t + 1)))
         if np.random.rand() < epsilon:
             return np.random.choice(self.n_arms)
-        else:
-            expected_rewards = np.array([np.dot(self.theta_hat[a], context) for a in range(self.n_arms)])
-            expected_cost = np.array([np.dot(self.theta_hat_c[a], context) for a in range(self.n_arms)])
+        expected_rewards = self.model.expected_rewards(context)
+        expected_costs = self.model.expected_costs(context)
+        return np.argmax(expected_rewards / (expected_costs + RATIO_EPS))
 
-            return np.argmax(expected_rewards / (expected_cost+self.gamma))
-
-    def update(self, reward, cost, chosen_arm, context):
-        self.B[chosen_arm] += np.outer(context, context)
-        self.f[chosen_arm] += reward * context
-        self.f_c[chosen_arm] += cost * context
-        self.theta_hat[chosen_arm] = np.linalg.inv(self.B[chosen_arm]).dot(self.f[chosen_arm])
-        self.theta_hat_c[chosen_arm] = np.linalg.inv(self.B[chosen_arm]).dot(self.f_c[chosen_arm])
-
+    def update(self, reward: float, cost: float, arm: int, context: np.ndarray) -> None:
+        self.model.update(arm, context, reward, cost)

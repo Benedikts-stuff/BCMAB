@@ -1,44 +1,32 @@
+"""c-LinUCB (Tor-style): optimism on the reward only."""
 import numpy as np
 
+from experiment.bandits.base import RATIO_EPS
+from experiment.bandits.linear.base import RidgeArmModels
 
 
 class TorCLinUCB:
-    def __init__(self, n_arms, context_dim, budget):
+    """Ratio index ``(reward + width) / cost`` with the count-based width of :class:`TorLinUCB`.
+
+    ``budget`` is accepted for interface compatibility but not used.
+    """
+
+    def __init__(self, n_arms: int, context_dim: int, budget: float):
         self.n_arms = n_arms
-        self.n_features = context_dim
-        self.gamma = 1e-8
-        mean = 1 / 2  # mean of the distribution the random variable stems from for reward and cost
-        self.delta = (1 / budget) * mean
-        self.arm_counts = np.ones(self.n_arms)
-        self.A = np.array([np.identity(self.n_features) for _ in range(self.n_arms)])  # Covariance matrices for each arm
-        self.b = np.zeros((self.n_arms, self.n_features))  # Linear predictors for each arm
-        self.theta_hat = np.zeros((self.n_arms, self.n_features))  # Estimated theta for each arm (for debugging)
+        self.context_dim = context_dim
+        self.arm_counts = np.ones(n_arms)
+        self.model = RidgeArmModels(n_arms, context_dim)
 
-        #cost model
-        self.b_c = np.zeros((self.n_arms, self.n_features))  # Linear predictors for each arm
-        self.theta_hat_c = np.zeros((self.n_arms, self.n_features))  # Estimated theta for each arm
-
-
-    def select_arm(self, context, round):
-        expected_rewards = np.array([np.dot(self.theta_hat[a], context) for a in range(self.n_arms)])
-        expected_cost = np.array([np.dot(self.theta_hat_c[a], context) for a in range(self.n_arms)])
-        a= (round + 1)*np.log(round+1) +1
-        alpha = np.sqrt(np.clip(2 * np.log(a) / self.arm_counts, 0, None))
-
-        ci = alpha
+    def select_arm(self, context: np.ndarray, t: int) -> int:
+        expected_rewards = self.model.expected_rewards(context)
+        expected_costs = self.model.expected_costs(context)
+        a = (t + 1) * np.log(t + 1) + 1
+        ci = np.sqrt(np.clip(2 * np.log(a) / self.arm_counts, 0, None))
 
         upper = expected_rewards + ci
-        lower = expected_cost
+        lower = expected_costs
+        return np.argmax(upper / (lower + RATIO_EPS))
 
-        ratio = upper / (lower + self.gamma)
-        return np.argmax(ratio)
-
-    def update(self, reward, cost, chosen_arm, context):
-        self.A[chosen_arm] += np.outer(context, context)
-        self.b[chosen_arm] += reward * context
-        self.b_c[chosen_arm] += cost * context
-        self.theta_hat[chosen_arm] = np.linalg.inv(self.A[chosen_arm]).dot(self.b[chosen_arm])
-        self.theta_hat_c[chosen_arm] = np.linalg.inv(self.A[chosen_arm]).dot(self.b_c[chosen_arm])
-
-        self.arm_counts[chosen_arm] += 1
-
+    def update(self, reward: float, cost: float, arm: int, context: np.ndarray) -> None:
+        self.model.update(arm, context, reward, cost)
+        self.arm_counts[arm] += 1

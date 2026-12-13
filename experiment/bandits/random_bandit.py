@@ -1,17 +1,16 @@
+"""Uniformly random baseline."""
 import numpy as np
 
 
-
 class RandomBandit:
-    def __init__(self, n_arms, context_dim):
-        self.n_actions =n_arms
-        self.n_features =context_dim
+    """Plays an arm chosen uniformly at random and ignores all feedback."""
 
-    def select_arm(self, context, round):
-        return np.random.randint(0,self.n_actions)
+    def __init__(self, n_arms: int, context_dim: int):
+        self.n_arms = n_arms
+        self.context_dim = context_dim
 
-    def update(self, reward, cost, chosen_arm, context):
+    def select_arm(self, context: np.ndarray, t: int) -> int:
+        return np.random.randint(0, self.n_arms)
+
+    def update(self, reward: float, cost: float, arm: int, context: np.ndarray) -> None:
         return
-
-
-

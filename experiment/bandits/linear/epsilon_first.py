@@ -1,35 +1,32 @@
+"""Linear epsilon-first: explore with a fixed share of the budget, then exploit."""
 import numpy as np
 
+from experiment.bandits.base import RATIO_EPS
+from experiment.bandits.linear.base import RidgeArmModels
+
+
 class LinEpsilonFirst:
-    def __init__(self, context_dim, n_arms, epsilon, budget):
-        self.n_features = context_dim
-        self.alpha = epsilon
+    """Plays uniformly at random until ``epsilon * budget`` is spent, then greedily by ratio.
+
+    The models are only updated during the exploration phase.
+    """
+
+    def __init__(self, context_dim: int, n_arms: int, epsilon: float, budget: float):
+        self.context_dim = context_dim
         self.n_arms = n_arms
+        self.alpha = epsilon
         self.total_budget = budget
         self.exploration_budget = self.alpha * self.total_budget
-        self.B = np.array([np.identity(self.n_features) for _ in range(self.n_arms)])
-        self.f = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.f_c = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.theta_hat = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.theta_hat_c = [np.zeros(self.n_features) for _ in range(self.n_arms)]
-        self.arm_counts = np.zeros(self.n_arms)
-        self.gamma = 1e-8
+        self.model = RidgeArmModels(n_arms, context_dim)
 
-    def select_arm(self, context, i):
+    def select_arm(self, context: np.ndarray, t: int) -> int:
         if self.exploration_budget > 0:
             return np.random.choice(self.n_arms)
-        else:
-            expected_rewards = np.array([np.dot(self.theta_hat[a], context) for a in range(self.n_arms)])
-            expected_cost = np.array([np.dot(self.theta_hat_c[a], context) for a in range(self.n_arms)])
+        expected_rewards = self.model.expected_rewards(context)
+        expected_costs = self.model.expected_costs(context)
+        return np.argmax(expected_rewards / (expected_costs + RATIO_EPS))
 
-            return np.argmax(expected_rewards / (expected_cost + self.gamma))
-
-    def update(self, reward, cost, chosen_arm, context):
+    def update(self, reward: float, cost: float, arm: int, context: np.ndarray) -> None:
         if self.exploration_budget > 0:
-            self.B[chosen_arm] += np.outer(context, context)
-            self.f[chosen_arm] += reward * context
-            self.f_c[chosen_arm] += cost * context
-            self.theta_hat[chosen_arm] = np.linalg.inv(self.B[chosen_arm]).dot(self.f[chosen_arm])
-            self.theta_hat_c[chosen_arm] = np.linalg.inv(self.B[chosen_arm]).dot(self.f_c[chosen_arm])
+            self.model.update(arm, context, reward, cost)
             self.exploration_budget -= cost
-            self.arm_counts[chosen_arm] += 1
