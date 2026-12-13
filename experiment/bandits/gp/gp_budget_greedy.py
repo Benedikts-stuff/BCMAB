@@ -10,6 +10,7 @@ class GPBudgetGreedy(GPBandit):
     def __init__(self, n_arms: int, context_dim: int, epsilon: float):
         super().__init__(n_arms, context_dim)
         self.epsilon = epsilon
+        self.reward_prediction = 0  # posterior mean reward of the last greedy choice (read by EXP4)
 
     def select_arm(self, context: np.ndarray, t: int) -> int:
         epsilon = min(1, self.epsilon * (self.n_arms / (t + 1)))
@@ -25,4 +26,6 @@ class GPBudgetGreedy(GPBandit):
             rewards.append(mu.item())
             costs.append(mu_c.item())
 
-        return np.argmax(np.array(rewards) / np.array(costs))
+        arm = np.argmax(np.array(rewards) / np.array(costs))
+        self.reward_prediction = rewards[arm]
+        return arm

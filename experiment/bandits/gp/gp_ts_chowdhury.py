@@ -18,6 +18,7 @@ class GPTSChowdhury(GPBandit):
         self.B = 1  # running upper bound on the RKHS norm of the reward function
         self.B_c = 1  # same for the cost function
         self.R = 1  # reward scale
+        self.reward_prediction = 0  # posterior mean reward of the last chosen arm (read by EXP4)
 
     def compute_beta_t(self, gain: float, B: float) -> float:
         return B + self.R * np.sqrt(2 * (gain + 1 + np.log(2 / self.delta)))
@@ -28,8 +29,10 @@ class GPTSChowdhury(GPBandit):
 
         rewards = []
         costs = []
+        means = []
         for arm in range(self.n_arms):
             mu, K_t = self.gps[arm].predict(context.reshape(1, -1), return_cov=True)
+            means.append(mu.item())
             mu_c, K_t_c = self.gps_c[arm].predict(context.reshape(1, -1), return_cov=True)
 
             self.B = max(self.B, np.sqrt(np.sum(mu ** 2)))
@@ -45,4 +48,6 @@ class GPTSChowdhury(GPBandit):
             costs.append(np.random.normal(mu_c, beta_t_c * np.sqrt(K_t_c)))
 
         ratio = np.array(rewards) / (np.array(costs) + RATIO_EPS)
-        return np.argmax(ratio)
+        arm = np.argmax(ratio)
+        self.reward_prediction = means[arm]
+        return arm

@@ -16,6 +16,7 @@ class GPTSSrinivas(GPBandit):
         super().__init__(n_arms, context_dim)
         self.delta = delta
         self.arm_counts = np.ones(n_arms)
+        self.reward_prediction = 0  # posterior mean reward of the last chosen arm (read by EXP4)
 
     def compute_beta_t(self, t: int) -> float:
         return 2 * np.log(2000 * t**2 * np.pi**2 * 1 / (6 * 0.1))
@@ -26,8 +27,10 @@ class GPTSSrinivas(GPBandit):
 
         rewards = []
         costs = []
+        means = []
         for arm in range(self.n_arms):
             mu, sigma = self.gps[arm].predict(context.reshape(1, -1), return_std=True)
+            means.append(mu.item())
             mu_c, sigma_c = self.gps_c[arm].predict(context.reshape(1, -1), return_std=True)
             beta_t = self.compute_beta_t(t)
             beta_t_c = self.compute_beta_t(t)
@@ -35,7 +38,9 @@ class GPTSSrinivas(GPBandit):
             costs.append(np.random.normal(mu_c, np.sqrt(beta_t_c) * sigma_c))
 
         ratio = np.array(rewards) / (np.array(costs) + RATIO_EPS)
-        return np.argmax(ratio)
+        arm = np.argmax(ratio)
+        self.reward_prediction = means[arm]
+        return arm
 
     def update(self, reward: float, cost: float, arm: int, context: np.ndarray) -> None:
         self.arm_counts[arm] += 1
