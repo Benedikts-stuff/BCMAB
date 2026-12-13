@@ -1,12 +1,10 @@
+"""UCB baseline for the EXP3-vs-UCB demo."""
 import numpy as np
-np.random.seed(42)
-import random
 
 
-np.random.seed(42)
-random.seed(42)
-# UCB-Bandit-Algorithmus-Klasse
-class UCB_Bandit:
+class UCBBandit:
+    """UCB with index ``mean_a + sqrt(2 log(1/delta) / n_a)``; unplayed arms come first."""
+
     def __init__(self, n_arms, delta, n_rounds, reward_generator, seed):
         np.random.seed(seed)
         self.n_arms = n_arms
@@ -25,8 +23,7 @@ class UCB_Bandit:
         for i in range(self.n_arms):
             if self.arm_counts[i] == 0:
                 continue
-            else:
-                ucb_of_arms[i] = self.arm_reward_means[i] + np.sqrt((2 * np.log(1 / self.delta)) / self.arm_counts[i])
+            ucb_of_arms[i] = self.arm_reward_means[i] + np.sqrt((2 * np.log(1 / self.delta)) / self.arm_counts[i])
 
         return np.argmax(ucb_of_arms)
 
@@ -41,6 +38,3 @@ class UCB_Bandit:
             rewards = self.reward_generator.dynamically_changing_rewards(n)
             self.update(arm, rewards[arm])
             self.reward_history.append(rewards[arm])
-
-
-
