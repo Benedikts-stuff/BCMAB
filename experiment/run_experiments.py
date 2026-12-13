@@ -25,7 +25,7 @@ def main() -> None:
 
             plot_data = interp_plot(filename)
             color_mapping = create_global_color_mapping(plot_data["algorithm"].unique())
-            plot_combined_regret(plot_data, plot_data, color_mapping)
+            plot_combined_regret(plot_data, color_mapping, f"combined_plot_{name}_{key}.pdf")
 
 
 if __name__ == "__main__":

@@ -96,9 +96,13 @@ def apply_thesis_style() -> None:
     })
 
 
-def plot_combined_regret(plot_data_line: pd.DataFrame, plot_data_violin: pd.DataFrame,
-                         color_mapping: Dict[str, Tuple[float, float, float]]) -> None:
-    """Cumulative regret over normalized budget (mean with 95% error bars) next to violins of final regret."""
+def plot_combined_regret(plot_data: pd.DataFrame, color_mapping: Dict[str, Tuple[float, float, float]],
+                         output_path: Union[str, os.PathLike]) -> None:
+    """Save the thesis figure for one log to ``output_path``.
+
+    Left: cumulative regret over normalized budget (mean with 95% error bars) per algorithm.
+    Right: violins of the final regret per run. ``plot_data`` is the output of :func:`interp_plot`.
+    """
     apply_thesis_style()
     fig, axes = plt.subplots(2, 2, figsize=(12, 6.5), gridspec_kw={'height_ratios': [0.15, 1], 'width_ratios': [1, 1]})
 
@@ -106,7 +110,7 @@ def plot_combined_regret(plot_data_line: pd.DataFrame, plot_data_violin: pd.Data
     axes[0, 1].axis("off")
 
     ax1 = axes[1, 0]
-    for algorithm, data in plot_data_line.groupby("algorithm"):
+    for algorithm, data in plot_data.groupby("algorithm"):
         color = color_mapping[algorithm]
         sns.lineplot(x="normalized_used_budget", y="cumulative_regret", data=data, label=algorithm,
                      color=color, linewidth=3, ax=ax1)
@@ -124,7 +128,7 @@ def plot_combined_regret(plot_data_line: pd.DataFrame, plot_data_violin: pd.Data
     ax1.grid(True, axis='y', linestyle='--', alpha=0.7)
 
     ax2 = axes[1, 1]
-    sns.violinplot(x="algorithm", y="summed", data=plot_data_violin, inner="quart",
+    sns.violinplot(x="algorithm", y="summed", data=plot_data, inner="quart",
                    palette=color_mapping, density_norm="area", cut=1, ax=ax2)
 
     # The violins carry no tick labels; the shared legend above both panels names the algorithms.
@@ -144,5 +148,5 @@ def plot_combined_regret(plot_data_line: pd.DataFrame, plot_data_violin: pd.Data
     legend_ax.axis("off")
 
     plt.tight_layout(rect=[0, 0, 1, 0.93])
-    plt.savefig("./plot_facebook_ucb.pdf", dpi=300, bbox_inches="tight")
-    plt.show()
+    plt.savefig(output_path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
