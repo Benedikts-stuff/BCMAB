@@ -24,10 +24,10 @@ from experiment.bandits.non_linear.nerual_omega_ucb import NeuralOmegaUCB
 from experiment.bandits.non_linear.neural_greedy import NeuralGreedy
 from experiment.bandits.linear.adverserial_ts import AdvThompsonSampling
 
-from functions import *
-from executor import Executor
-from experiment.data.context import *
-from experiment.plot import *
+from experiment.functions import Linear, NonLinear, AddDataReward, AddDataCost
+from experiment.executor import Executor
+from experiment.data.context import SyntheticContext, FacebookData
+from experiment.plot import interp_plot, create_global_color_mapping, plot_combined_regret
 import warnings
 
 warnings.filterwarnings("ignore")

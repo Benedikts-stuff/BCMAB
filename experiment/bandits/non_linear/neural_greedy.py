@@ -3,7 +3,7 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader, TensorDataset
-from .models.neural import SingleArmNetwork as SingleArmNetwork
+from experiment.bandits.non_linear.models.neural import SingleArmNetwork
 
 
 class NeuralGreedy:

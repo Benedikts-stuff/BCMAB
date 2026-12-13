@@ -2,7 +2,7 @@ import numpy as np
 import torch
 import random
 import multiprocess as mp
-from logger import Logger
+from experiment.logger import Logger
 
 class Runner:
     def __init__(self, algo_name, bandit_class, bandit_params, reward_function, cost_function, generator, n_features,

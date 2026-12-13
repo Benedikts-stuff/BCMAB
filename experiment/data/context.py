@@ -1,5 +1,5 @@
 import numpy as np
-from .process_data import PreProcessData
+from experiment.data.process_data import FACEBOOK_DATA_PATH, PreProcessData
 
 
 class SyntheticContext:
@@ -13,7 +13,7 @@ class SyntheticContext:
 
 class FacebookData:
     def __init__(self, num_features):
-        pre_processor =  PreProcessData("./data/facebook-ad-campaign-data.csv")
+        pre_processor =  PreProcessData(FACEBOOK_DATA_PATH)
         self.kde = pre_processor.get_kde()
 
     def sample(self):

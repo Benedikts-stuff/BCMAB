@@ -1,6 +1,6 @@
 import numpy as np
 
-from experiment.data.process_data import PreProcessData
+from experiment.data.process_data import FACEBOOK_DATA_PATH, PreProcessData
 
 
 def normalize_weights(weights):
@@ -110,7 +110,7 @@ class FixedValue:
 class AddDataReward:
     def __init__(self, n_arms):
         self.n_arms = n_arms
-        pre_processor =  PreProcessData("./data/facebook-ad-campaign-data.csv")
+        pre_processor =  PreProcessData(FACEBOOK_DATA_PATH)
         self.models = pre_processor.train_gp_models_reward()
 
     def __call__(self, context, round):
@@ -123,7 +123,7 @@ class AddDataReward:
 class AddDataCost:
     def __init__(self, n_arms):
         self.n_arms = n_arms
-        pre_processor =  PreProcessData("./data/facebook-ad-campaign-data.csv")
+        pre_processor =  PreProcessData(FACEBOOK_DATA_PATH)
         self.models = pre_processor.train_gp_models_cost()
 
     def __call__(self, context, round):

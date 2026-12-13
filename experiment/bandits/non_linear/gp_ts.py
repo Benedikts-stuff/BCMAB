@@ -1,6 +1,6 @@
 import numpy as np
 from sklearn.gaussian_process.kernels import RBF, ConstantKernel as C
-from .models.gpr import MyGPR
+from experiment.bandits.non_linear.models.gpr import MyGPR
 
 class GPTS2:
     def __init__(self, n_arms, context_dim, delta=0.1):

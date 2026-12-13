@@ -1,5 +1,5 @@
 import os
-from runner import Runner
+from experiment.runner import Runner
 
 class Executor:
     def __init__(self, algorithms, reward_function, cost_function, generator, n_features, n_runs, b, filename,bernoulli):

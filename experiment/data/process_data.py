@@ -4,10 +4,13 @@ from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 from scipy.stats import gaussian_kde
 import os
+from pathlib import Path
 from sklearn.preprocessing import MinMaxScaler
 from sklearn.gaussian_process import GaussianProcessRegressor
 from sklearn.gaussian_process.kernels import RBF, ConstantKernel as C, WhiteKernel
 
+
+FACEBOOK_DATA_PATH = Path(__file__).resolve().parent / "facebook-ad-campaign-data.csv"
 
 AGE = "age"
 GENDER = "gender"
