@@ -1,17 +1,19 @@
 import numpy as np
 
 
-class XiaLinCUCB_expert:
-    def __init__(self, n_arms, context_dim, alpha):
+
+class FixedTorCLinUCB:
+    def __init__(self, n_arms, context_dim, delta):
         self.n_arms = n_arms
         self.n_features = context_dim
         self.gamma = 1e-8
-        self.alpha = alpha
+
+        self.delta = delta
         self.arm_counts = np.ones(self.n_arms)
         self.A = np.array([np.identity(self.n_features) for _ in range(self.n_arms)])  # Covariance matrices for each arm
         self.b = np.zeros((self.n_arms, self.n_features))  # Linear predictors for each arm
         self.theta_hat = np.zeros((self.n_arms, self.n_features))  # Estimated theta for each arm (for debugging)
-        self.reward_prediction = 0
+
         #cost model
         self.b_c = np.zeros((self.n_arms, self.n_features))  # Linear predictors for each arm
         self.theta_hat_c = np.zeros((self.n_arms, self.n_features))  # Estimated theta for each arm
@@ -21,13 +23,15 @@ class XiaLinCUCB_expert:
         A_inv = np.array([np.linalg.inv(self.A[a]) for a in range(self.n_arms)])
         expected_rewards = np.array([np.dot(self.theta_hat[a], context) for a in range(self.n_arms)])
         expected_cost = np.array([np.dot(self.theta_hat_c[a], context) for a in range(self.n_arms)])
-        epsilon_r = np.array([self.alpha * np.sqrt(np.log(round+1)/ self.arm_counts[arm]) for arm in range(self.n_arms)])
+        alpha = np.sqrt(np.clip(2 * np.log(1/self.delta) / self.arm_counts, 0, None))
 
-        index = expected_rewards/(expected_cost+ self.gamma) + epsilon_r/(expected_cost + self.gamma)
+        ci = alpha
 
-        chosen_arm = np.argmax(index)
-        self.reward_prediction = expected_rewards[chosen_arm]
-        return chosen_arm
+        upper = expected_rewards + ci
+        lower = expected_cost
+
+        ratio = upper / (lower + self.gamma)
+        return np.argmax(ratio)
 
     def update(self, reward, cost, chosen_arm, context):
         self.A[chosen_arm] += np.outer(context, context)

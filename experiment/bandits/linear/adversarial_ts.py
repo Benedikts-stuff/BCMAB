@@ -1,7 +1,7 @@
 import numpy as np
 
 
-class AdvThompsonSampling:
+class AdversarialThompsonSampling:
     def __init__(self, n_arms, context_dim, v):
         self.n_features = context_dim
         self.variance = v

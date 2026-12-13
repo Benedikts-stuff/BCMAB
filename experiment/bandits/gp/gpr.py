@@ -2,7 +2,7 @@ from sklearn.gaussian_process import GaussianProcessRegressor
 import scipy.optimize as opt
 
 
-class MyGPR(GaussianProcessRegressor):
+class BoundedIterGPR(GaussianProcessRegressor):
     def __init__(self, kernel, alpha, normalize_y, n_restarts_optimizer,  _max_iter=100):
         super().__init__(kernel, alpha=alpha, normalize_y= normalize_y, n_restarts_optimizer= n_restarts_optimizer)
         self._max_iter = _max_iter

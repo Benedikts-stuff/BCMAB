@@ -2,7 +2,7 @@ import numpy as np
 
 
 
-class Random_Bandit:
+class RandomBandit:
     def __init__(self, n_arms, context_dim):
         self.n_actions =n_arms
         self.n_features =context_dim

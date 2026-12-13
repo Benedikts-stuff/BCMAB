@@ -3,7 +3,7 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader, TensorDataset
-from experiment.bandits.non_linear.models.neural import SingleArmNetwork
+from experiment.bandits.neural.network import SingleArmNetwork
 
 
 class NeuralOmegaUCB:

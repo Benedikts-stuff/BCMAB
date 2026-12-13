@@ -2,7 +2,7 @@ import numpy as np
 
 
 
-class cLinCUCB:
+class CLinUCB:
     def __init__(self, n_arms, context_dim, delta):
         self.n_arms = n_arms
         self.n_features = context_dim

@@ -1,8 +1,8 @@
 import numpy as np
 from sklearn.gaussian_process.kernels import RBF, ConstantKernel as C
-from experiment.bandits.non_linear.models.gpr import MyGPR
+from experiment.bandits.gp.gpr import BoundedIterGPR
 
-class GPTS2:
+class GPTSChowdhury:
     def __init__(self, n_arms, context_dim, delta=0.1):
 
         self.n_arms = n_arms
@@ -13,14 +13,14 @@ class GPTS2:
         self.kernels = [C(1.0, (1e-3, 1e3)) * RBF(length_scale=0.2, length_scale_bounds=(1e-5, 2)) for _ in
                         range(n_arms)]
         self.gps = [
-            MyGPR(kernel=kernel, alpha=1e-6, normalize_y=True, n_restarts_optimizer=10)
+            BoundedIterGPR(kernel=kernel, alpha=1e-6, normalize_y=True, n_restarts_optimizer=10)
             for kernel in self.kernels
         ]
 
         self.kernels_c = [C(1.0, (1e-3, 1e3)) * RBF(length_scale=0.2, length_scale_bounds=(1e-5, 2)) for _ in
                           range(n_arms)]
         self.gps_c = [
-            MyGPR(kernel=kernel, alpha=1e-6, normalize_y=True, n_restarts_optimizer=10)
+            BoundedIterGPR(kernel=kernel, alpha=1e-6, normalize_y=True, n_restarts_optimizer=10)
             for kernel in self.kernels_c
         ]
 

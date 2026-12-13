@@ -1,8 +1,8 @@
 import numpy as np
-from experiment.bandits.exp_4.gp_b_greedy_expert import GP_b_Greedy_expert
-from experiment.bandits.exp_4.c_LinUCB_Xia_expert import XiaLinCUCB_expert
-from experiment.bandits.exp_4.gp_ts_chowdhury_expert import GPTS2_expert
-from experiment.bandits.exp_4.gp_ts_srinivas_expert import GPTS_expert
+from experiment.bandits.exp4.gp_budget_greedy_expert import GPBudgetGreedyExpert
+from experiment.bandits.exp4.c_lin_ucb_xia_expert import XiaCLinUCBExpert
+from experiment.bandits.exp4.gp_ts_chowdhury_expert import GPTSChowdhuryExpert
+from experiment.bandits.exp4.gp_ts_srinivas_expert import GPTSSrinivasExpert
 
 class EXP4:
     def __init__(self, context_dim, n_arms, eta=1, gamma=0.00001):
@@ -17,8 +17,8 @@ class EXP4:
         self.last_chosen_expert = None
         self.Q_t = np.ones(self.n_experts) / self.n_experts
 
-        self.experts = [GP_b_Greedy_expert(self.n_arms, self.n_features, 4),
-                    XiaLinCUCB_expert(self.n_arms, self.n_features, 0.25),GPTS_expert(self.n_arms, self.n_features, 0.1), GPTS2_expert(self.n_arms, self.n_features, 0.1)]
+        self.experts = [GPBudgetGreedyExpert(self.n_arms, self.n_features, 4),
+                    XiaCLinUCBExpert(self.n_arms, self.n_features, 0.25),GPTSSrinivasExpert(self.n_arms, self.n_features, 0.1), GPTSChowdhuryExpert(self.n_arms, self.n_features, 0.1)]
 
 
     def select_arm(self, context, round):

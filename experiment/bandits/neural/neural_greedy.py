@@ -3,10 +3,10 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader, TensorDataset
-from experiment.bandits.non_linear.models.neural import SingleArmNetwork
+from experiment.bandits.neural.network import SingleArmNetwork
 
 
-class NeuralGreedy:
+class NeuralBudgetGreedy:
     def __init__(self, n_arms, context_dim, alpha):
         self.n_arms = n_arms
         self.context_dim = context_dim

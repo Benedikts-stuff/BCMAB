@@ -72,7 +72,7 @@ class AdversarialLinear:
 
 
 
-class AddDataReward:
+class FacebookReward:
     def __init__(self, n_arms):
         self.n_arms = n_arms
         pre_processor =  PreProcessData(FACEBOOK_DATA_PATH)
@@ -85,7 +85,7 @@ class AddDataReward:
     def reinitialize_weights(self, seed):
         return
 
-class AddDataCost:
+class FacebookCost:
     def __init__(self, n_arms):
         self.n_arms = n_arms
         pre_processor =  PreProcessData(FACEBOOK_DATA_PATH)

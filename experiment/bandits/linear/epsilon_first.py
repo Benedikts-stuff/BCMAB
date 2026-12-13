@@ -1,6 +1,6 @@
 import numpy as np
 
-class LinFirst:
+class LinEpsilonFirst:
     def __init__(self, context_dim, n_arms, epsilon, budget):
         self.n_features = context_dim
         self.alpha = epsilon

@@ -1,6 +1,6 @@
 import numpy as np
 
-class LinGreedy:
+class LinBudgetGreedy:
     def __init__(self, context_dim, n_arms, epsilon):
         self.n_features = context_dim
         self.alpha = epsilon

@@ -2,12 +2,13 @@ import numpy as np
 
 
 
-class XiaLinCUCB:
-    def __init__(self, n_arms, context_dim, alpha):
+class TorCLinUCB:
+    def __init__(self, n_arms, context_dim, budget):
         self.n_arms = n_arms
         self.n_features = context_dim
         self.gamma = 1e-8
-        self.alpha = alpha
+        mean = 1 / 2  # mean of the distribution the random variable stems from for reward and cost
+        self.delta = (1 / budget) * mean
         self.arm_counts = np.ones(self.n_arms)
         self.A = np.array([np.identity(self.n_features) for _ in range(self.n_arms)])  # Covariance matrices for each arm
         self.b = np.zeros((self.n_arms, self.n_features))  # Linear predictors for each arm
@@ -21,11 +22,16 @@ class XiaLinCUCB:
     def select_arm(self, context, round):
         expected_rewards = np.array([np.dot(self.theta_hat[a], context) for a in range(self.n_arms)])
         expected_cost = np.array([np.dot(self.theta_hat_c[a], context) for a in range(self.n_arms)])
-        epsilon_r = np.array([self.alpha * np.sqrt(np.log(round+1)/ self.arm_counts[arm]) for arm in range(self.n_arms)])
+        a= (round + 1)*np.log(round+1) +1
+        alpha = np.sqrt(np.clip(2 * np.log(a) / self.arm_counts, 0, None))
 
-        index = expected_rewards/(expected_cost+ self.gamma) + epsilon_r/(expected_cost + self.gamma)
+        ci = alpha
 
-        return np.argmax(index)
+        upper = expected_rewards + ci
+        lower = expected_cost
+
+        ratio = upper / (lower + self.gamma)
+        return np.argmax(ratio)
 
     def update(self, reward, cost, chosen_arm, context):
         self.A[chosen_arm] += np.outer(context, context)
