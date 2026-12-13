@@ -97,13 +97,16 @@ def apply_thesis_style() -> None:
 
 
 def plot_combined_regret(plot_data: pd.DataFrame, color_mapping: Dict[str, Tuple[float, float, float]],
-                         output_path: Union[str, os.PathLike]) -> None:
+                         output_path: Union[str, os.PathLike], thesis_style: bool = True) -> None:
     """Save the thesis figure for one log to ``output_path``.
 
     Left: cumulative regret over normalized budget (mean with 95% error bars) per algorithm.
     Right: violins of the final regret per run. ``plot_data`` is the output of :func:`interp_plot`.
+    ``thesis_style`` renders text with LaTeX (needs a TeX installation with the libertine,
+    newtxmath and sourcesanspro packages).
     """
-    apply_thesis_style()
+    if thesis_style:
+        apply_thesis_style()
     fig, axes = plt.subplots(2, 2, figsize=(12, 6.5), gridspec_kw={'height_ratios': [0.15, 1], 'width_ratios': [1, 1]})
 
     axes[0, 0].axis("off")
