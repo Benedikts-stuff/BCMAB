@@ -27,7 +27,7 @@ from experiment.bandits.linear.adversarial_ts import AdversarialThompsonSampling
 from experiment.environments import Linear, NonLinear, FacebookReward, FacebookCost
 from experiment.executor import Executor
 from experiment.data.context import SyntheticContext, FacebookData
-from experiment.plot import interp_plot, create_global_color_mapping, plot_combined_regret
+from experiment.plotting import interp_plot, create_global_color_mapping, plot_combined_regret
 import warnings
 
 warnings.filterwarnings("ignore")
